@@ -26,7 +26,7 @@
       <figcaption>새 마을을 시작하려면 새 마을, 숫자를 보려면 기록, 마을이 자라는 과정을 보려면 리플레이, 마을을 비교하려면 리더보드를 고르세요.</figcaption></figure>
 <p>그림 속 버튼만 쓰려면 이 명령 하나면 됩니다. 이 페이지의 나머지는 저장과 측정을 직접 다루는 방법입니다.</p>
 <h2 id="setup">마을 고르기</h2>
-<p>콘솔에서 다음 두 줄을 한 번 실행하세요. 아래 예시는 저장 명령에 <strong>s</strong> for the save commands and <strong>id</strong>를 씁니다.</p>
+<p>콘솔에서 다음 두 줄을 한 번 실행하세요. 아래 예시는 저장 명령에 <strong>s</strong> 저장 명령에 쓰고, 실행할 때는 <strong>id</strong>를 씁니다.</p>
 <pre tabindex="0"><code>const s = lemonDebug.saves</code></pre>
 <pre tabindex="0"><code>const id = s.id</code></pre>
 <p>마을의 전체 ID, 이름, 상태를 목록으로 보여줍니다.</p>
@@ -44,7 +44,7 @@
 <pre tabindex="0"><code>await s.history(id, { action: 'demolish' })</code></pre>
 <pre tabindex="0"><code>await s.history(id, { action: 'build', kind: 'pizza', vault: 1, from: 0, to: 600000 })</code></pre>
 <div class="table-box " role="region" aria-label="Filter, What to put in it" tabindex="0"><table><thead><tr><th scope="col">필터<th scope="col">넣을 값</tr></thead><tbody><tr><th scope="row">action<td>build, place, hire, toggle, collect, invest, demolish, rush, rush-win or upgrade-vault</tr>
-<tr><th scope="row">kind<td><code>레몬에이드 가판대는 </code> for Lemonade Stand, <code>, 신문 가판대는 </code> for Newspaper Stall, <code>, 피자 가게는 </code> for Pizza Shop, <code>, 커피숍은 </code> for Coffee Shop, <code>, 슈퍼마켓은 </code> for Supermarket, <code>, 공장은 </code> for Factory, <code>, 기업 타워는 </code> for Corporate Tower, <code>, 마을 회관은 </code> for Town Hall</tr>
+<tr><th scope="row">kind<td><code>레몬에이드 가판대는 </code>는 레몬에이드 가판대, <code>, 신문 가판대는 </code>는 신문 가판대, <code>, 피자 가게는 </code>는 피자 가게, <code>, 커피숍은 </code>는 커피숍, <code>, 슈퍼마켓은 </code>는 슈퍼마켓, <code>, 공장은 </code>는 공장, <code>, 기업 타워는 </code>는 기업 타워, <code>, 마을 회관은 </code>는 마을 회관</tr>
 <tr><th scope="row">입니다.<td>결정을 내렸을 때의 금고 레벨.</tr>
 <tr><th scope="row">from and to<td>경과 밀리초 구간의 시작과 끝, 양 끝 포함.</tr></tbody></table></div>
 <p>마지막 예시는 금고 1에서 처음 10분 동안 지은 피자 가게를 찾습니다. 시간은 마을 전체 기준으로 0에서 시작합니다. 보관한 시간은 세지 않습니다.</p>
@@ -78,7 +78,7 @@
 <p>일부 예전 저장은 따로 나옵니다. 먼저 정확한 키를 나열하세요.</p>
 <pre tabindex="0"><code>s.legacy()</code></pre>
 <p>그 예전 파일 중 하나를 지우려면 따옴표 안의 글자를 정확한 키로 바꾸세요. 그 파일에 대한 확인이 나옵니다.</p>
-<pre tabindex="0"><code>s.deleteLegacy('exact key from the list')</code></pre>
+<pre tabindex="0"><code>s.deleteLegacy('목록에서 확인한 정확한 키')</code></pre>
 <h2 id="performance">성능</h2>
 <p>실행 중인 게임의 모니터링을 시작합니다. 콘솔을 떠나도 새로 고치지 않고 플레이할 수 있습니다.</p>
 <pre tabindex="0"><code>await lemonDebug.start()</code></pre>
@@ -86,7 +86,7 @@
 <pre tabindex="0"><code>lemonDebug.snapshot()</code></pre>
 <p>멈추고 세션 요약을 받습니다.</p>
 <pre tabindex="0"><code>lemonDebug.stop()</code></pre>
-<p>The report includes visible time, frame rate, CPU time per frame, available GPU measurements, memory when supported, startup time and canvas size. A missing GPU reading means the browser couldn’t report it.</p>
+<p>보고서에는 보이는 시간, 프레임 레이트, 프레임당 CPU 시간, 사용 가능한 GPU 측정값, 지원되는 경우 메모리, 시작 시간, 캔버스 크기가 담깁니다. A missing GPU reading means the browser couldn’t report it.</p>
 </div></article>
       <aside class="rail" aria-label="Article reference"></aside>
       <footer><a href="#top">Back to top</a></footer>
