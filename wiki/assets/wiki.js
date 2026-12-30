@@ -21,14 +21,14 @@
     <div class="reading-line"></div>`;
   $('#browse').innerHTML=`<div class="browse-head"><span>위키 목차</span><button type="button" class="button" aria-label="Close navigation" data-close-nav><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
  <nav aria-label="Topics"><div class="nav-page"><a href="${root}index.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8m-17-2v11h5v-7h4v7h5V9"/></svg><span>홈</span></a></div>
-    <div class="branch"><a href="${root}articles/game.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6h12q2 0 3 4l1 7q0 5-5 0l-2-2H9l-2 2q-5 5-5 0l1-7q1-4 3-4ZM6 11h4M8 9v4m8-1h.2m2-2h.2"/></svg><span>게임 소개</span></a><details class="category"><summary aria-label="Articles in The Game"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+    <div class="branch"><a href="${root}articles/game.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6h12q2 0 3 4l1 7q0 5-5 0l-2-2H9l-2 2q-5 5-5 0l1-7q1-4 3-4ZM6 11h4M8 9v4m8-1h.2m2-2h.2"/></svg><span>게임 소개</span></a><details class="category"><summary aria-label="문서 목록: The Game"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
       <li><div class="nav-page"><a href="${root}articles/getting-started.html"><span>게임 방법</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/controls.html"><span>조작</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/icons.html"><span>아이콘과 버튼</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/glade.html"><span>숲터</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/villagers.html"><span>주민</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/saves.html"><span>저장</span></a></div></li></ul></details></div>
-    <div class="branch"><a href="${root}articles/money.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 1 1-12 0 6 6 0 1 1 12 0Zm-9 8a7 7 0 1 0 11-9M10 5v6"/></svg><span>돈</span></a><details class="category"><summary aria-label="Articles in Money"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+    <div class="branch"><a href="${root}articles/money.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 1 1-12 0 6 6 0 1 1 12 0Zm-9 8a7 7 0 1 0 11-9M10 5v6"/></svg><span>돈</span></a><details class="category"><summary aria-label="문서 목록: Money"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
       <li><div class="nav-page"><a href="${root}articles/income.html"><span>판매와 수익</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/collection.html"><span>수금</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/capacity.html"><span>계산대 용량</span></a></div></li>
@@ -36,10 +36,10 @@
       <li><div class="nav-page"><a href="${root}articles/vault.html"><span>마을 회관과 금고</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/vault-levels.html"><span>금고 레벨</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/number-names.html"><span>큰 수 표기</span></a></div></li></ul></details></div>
-    <div class="branch"><a href="${root}articles/businesses.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11v9h16v-9M2 11l2-7h16l2 7q-3 4-5 0-2 4-5 0-3 4-5 0-2 4-5 0Zm7 9v-5h6v5"/></svg><span>가게</span></a><details class="category"><summary aria-label="Articles in Businesses"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+    <div class="branch"><a href="${root}articles/businesses.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11v9h16v-9M2 11l2-7h16l2 7q-3 4-5 0-2 4-5 0-3 4-5 0-2 4-5 0Zm7 9v-5h6v5"/></svg><span>가게</span></a><details class="category"><summary aria-label="문서 목록: Businesses"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
       <li><div class="nav-page"><a href="${root}articles/shop.html"><span>상점</span></a></div></li>
       <li>
-    <div class="branch"><a href="${root}articles/business-types.html"><span>가게 종류</span></a><details class="category"><summary aria-label="Articles in Business Types"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+    <div class="branch"><a href="${root}articles/business-types.html"><span>가게 종류</span></a><details class="category"><summary aria-label="문서 목록: Business Types"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
       <li><div class="nav-page"><a href="${root}articles/lemonade-stand.html"><span class="portrait " style="--x:0%;--y:0%" aria-hidden="true"></span><span>레몬에이드 가판대</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/newspaper-stall.html"><span class="portrait " style="--x:25%;--y:0%" aria-hidden="true"></span><span>신문 가판대</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/pizza-shop.html"><span class="portrait " style="--x:50%;--y:0%" aria-hidden="true"></span><span>피자 가게</span></a></div></li>
@@ -51,22 +51,22 @@
       <li><div class="nav-page"><a href="${root}articles/placement.html"><span>건설과 배치</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/moving.html"><span>이동과 철거</span></a></div></li>
       <li>
-    <div class="branch"><a href="${root}articles/crew.html"><span>직원</span></a><details class="category"><summary aria-label="Articles in Crew"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+    <div class="branch"><a href="${root}articles/crew.html"><span>직원</span></a><details class="category"><summary aria-label="문서 목록: Crew"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
       <li><div class="nav-page"><a href="${root}articles/roster.html"><span>직원 명부</span></a></div></li></ul></details></div></li>
       <li><div class="nav-page"><a href="${root}articles/upgrades.html"><span>업그레이드</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/milestones.html"><span>레벨 마일스톤</span></a></div></li></ul></details></div>
-    <div class="branch"><a href="${root}articles/perks.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3q0 8 8 9-8 1-8 9-1-8-8-9 7-1 8-9Zm8-1v6m-3-3h6"/></svg><span>특전</span></a><details class="category"><summary aria-label="Articles in Perks"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+    <div class="branch"><a href="${root}articles/perks.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3q0 8 8 9-8 1-8 9-1-8-8-9 7-1 8-9Zm8-1v6m-3-3h6"/></svg><span>특전</span></a><details class="category"><summary aria-label="문서 목록: Perks"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
       <li><div class="nav-page"><a href="${root}articles/perk-mechanics.html"><span>특전 작동 방식</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/who-benefits.html"><span>가게별 특전</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/layouts.html"><span>이웃 효과</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/stacking.html"><span>특전 조합</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/next-3.html"><span>다음 3개</span></a></div></li>
       <li>
-    <div class="branch"><a href="${root}articles/drop-rates.html"><span>특전 확률</span></a><details class="category"><summary aria-label="Articles in Drop Rates"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+    <div class="branch"><a href="${root}articles/drop-rates.html"><span>특전 확률</span></a><details class="category"><summary aria-label="문서 목록: Drop Rates"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
       <li><div class="nav-page"><a href="${root}articles/odds.html"><span>전설 확률</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/combinations.html"><span>특전 중복 획득</span></a></div></li></ul></details></div></li>
       <li>
-    <div class="branch"><a href="${root}articles/individual-perks.html"><span>개별 특전</span></a><details class="category"><summary aria-label="Articles in Individual Perks"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+    <div class="branch"><a href="${root}articles/individual-perks.html"><span>개별 특전</span></a><details class="category"><summary aria-label="문서 목록: Individual Perks"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
       <li><div class="nav-page"><a href="${root}articles/lucky-lemon.html"><span>행운의 레몬</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/lemonade-row.html"><span>레몬에이드 거리</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/lunch-rush.html"><span>점심 러시</span></a></div></li>
@@ -75,10 +75,10 @@
       <li><div class="nav-page"><a href="${root}articles/industrial-supply.html"><span>산업 공급</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/corporate-sponsorship.html"><span>기업 후원</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/legendary.html"><span>전설</span></a></div></li></ul></details></div></li></ul></details></div>
-    <div class="branch"><a href="${root}articles/rush-hour.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M20 13a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM12 9v4l3 2M3 5l3-3m12 0 3 3M7 20l-2 2m12-2 2 2"/></svg><span>러시 아워</span></a><details class="category"><summary aria-label="Articles in Rush Hour"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+    <div class="branch"><a href="${root}articles/rush-hour.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M20 13a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM12 9v4l3 2M3 5l3-3m12 0 3 3M7 20l-2 2m12-2 2 2"/></svg><span>러시 아워</span></a><details class="category"><summary aria-label="문서 목록: Rush Hour"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
       <li><div class="nav-page"><a href="${root}articles/coach.html"><span>코치 방문</span></a></div></li>
       <li>
-    <div class="branch"><a href="${root}articles/mini-games.html"><span>미니게임</span></a><details class="category"><summary aria-label="Articles in Mini-games"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+    <div class="branch"><a href="${root}articles/mini-games.html"><span>미니게임</span></a><details class="category"><summary aria-label="문서 목록: Mini-games"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
       <li><div class="nav-page"><a href="${root}articles/citrus-splash.html"><span class="portrait " style="--x:0%;--y:0%" aria-hidden="true"></span><span>시트러스 스플래시</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/paper-round.html"><span class="portrait " style="--x:25%;--y:0%" aria-hidden="true"></span><span>신문 배달</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/pizza-parade.html"><span class="portrait " style="--x:50%;--y:0%" aria-hidden="true"></span><span>피자 퍼레이드</span></a></div></li>
@@ -89,10 +89,10 @@
       <li><div class="nav-page"><a href="${root}articles/streaks.html"><span>점수와 연속</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/boosts.html"><span>러시 아워 보상</span></a></div></li></ul></details></div></nav>
  <nav aria-label="Reference and development" class="nav-reference">
-    <div class="branch"><a href="${root}articles/reference.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h.1M4 12h.1M4 18h.1M8 6h12M8 12h12M8 18h12"/></svg><span>참고 자료</span></a><details class="category"><summary aria-label="Articles in Reference"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+    <div class="branch"><a href="${root}articles/reference.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h.1M4 12h.1M4 18h.1M8 6h12M8 12h12M8 18h12"/></svg><span>참고 자료</span></a><details class="category"><summary aria-label="문서 목록: Reference"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
       <li><div class="nav-page"><a href="${root}articles/glossary.html"><span>용어집</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/all-pages.html"><span>전체 문서</span></a></div></li></ul></details></div>
-    <div class="branch"><a href="${root}articles/developer-console.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg><span>개발자 콘솔</span></a><details class="category"><summary aria-label="Articles in Developer Console"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+    <div class="branch"><a href="${root}articles/developer-console.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg><span>개발자 콘솔</span></a><details class="category"><summary aria-label="문서 목록: Developer Console"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
       <li><div class="nav-page"><a href="${root}articles/commands.html"><span>명령어</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/village-management.html"><span>마을 관리</span></a></div></li>
       <li><div class="nav-page"><a href="${root}articles/records.html"><span>기록</span></a></div></li>
