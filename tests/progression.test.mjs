@@ -146,11 +146,11 @@ test('ordinary cash keeps the US separators, fractional rates and signed zero', 
 
 test('wallet, panel, rate and compact labels agree on the same three visible decimals', () => {
   const samples = [
-    [1000000n, 1, '1.000', 'Million', 'M'],
-    [12123001n, 1, '12.123', 'Million', 'M'],
-    [123456999n, 1, '123.456', 'Million', 'M'],
-    [1099999999n, 2, '1.099', 'Billion', 'B'],
-    [51900000000000n, 3, '51.900', 'Trillion', 'T'],
+    [1000000n, 1, '1.000', '백만', 'M'],
+    [12123001n, 1, '12.123', '백만', 'M'],
+    [123456999n, 1, '123.456', '백만', 'M'],
+    [1099999999n, 2, '1.099', '십억', 'B'],
+    [51900000000000n, 3, '51.900', '조', 'T'],
     [999999999999999999n, 4, '999.999', 'Quadrillion', 'Qa'],
     [10n ** 180n, 59, '1.000', 'Novemquinquagintillion', 'NoQg'],
     [10n ** 303n, 100, '1.000', 'Centillion', 'Ce'],
@@ -162,7 +162,7 @@ test('wallet, panel, rate and compact labels agree on the same three visible dec
     equal(rateText(x), cash(x) + '/s');
     equal(compactCash(x), '$' + digits + short);
   }
-  equal(rateText(1.234999e12), '$1.234 Trillion/s');
+  equal(rateText(1.234999e12), '$1.234 조/s');
   equal(cash(1e180), cash(10n ** 180n));
   const cutoff = 123456n * 10n ** 5997n;
   equal(moneyParts(cutoff).value, '$123.456');
@@ -185,8 +185,8 @@ test('the denomination never changes even one dollar before the threshold', () =
     equal(moneyParts(cutoff - 1n).value, '$123.455');
     equal(moneyParts(cutoff).value, '$123.456');
   }
-  equal(cash(999999999), '$999.999 Million');
-  equal(cash(999999999999), '$999.999 Billion');
+  equal(cash(999999999), '$999.999 백만');
+  equal(cash(999999999999), '$999.999 십억');
 });
 
 test('names continue past Centillion and beyond the Number exponent range', () => {

@@ -99,7 +99,7 @@ try {
   renderer = graphics();
 } catch (error) {
   arrival.classList.add('failed');
-  arrival.querySelector('.track').replaceWith('Enable WebGL 2 and reload to play.');
+  arrival.querySelector('.track').replaceWith('WebGL 2를 켜고 새로 고쳐서 플레이해 주세요.');
   throw error;
 }
 root.appendChild(canvas);
@@ -445,7 +445,7 @@ function start(id, direct = false, suggested = null) {
     site?.plot ||
     suggested ||
     (home ? townLot(state, kind) : freePlot(state, kind, [inside(target.x), inside(target.z)]));
-  if (!location) return ui.notify('No free plot for this building');
+  if (!location) return ui.notify('이 건물을 지을 빈 부지가 없어요');
   showPreview({ id, kind, plot: [...location], direct, home });
   // Preserve the drag anchor when moving a building directly.
   const reach = kind === 'vault' ? 4.35 : range(kind) + 0.5;
@@ -487,24 +487,24 @@ function confirm() {
     return ui.notify(error);
   }
   const from = state.sites[id]?.plot;
-  if (combo?.offer?.price > state.coins) return ui.notify('Choose a cheaper plot or earn more money');
+  if (combo?.offer?.price > state.coins) return ui.notify('더 싼 부지를 고르거나 돈을 더 모아 주세요');
   cancel(false);
   if (from && from.every((n, i) => n === plot[i])) return;
   const result = business.purchase(from ? 'place' : 'build', id, plot);
   if (result === null) return ui.otherWindow();
-  if (!result) return ui.notify('Check the price and plot');
+  if (!result) return ui.notify('가격과 부지를 확인해 주세요');
   currentView = null;
   const placed = from ? id : result;
   land(placed);
   if (from) {
     ui.moveNotice(id, combo, () => {
-      if (!business.purchase('place', id, from)) return ui.notify('The original plot is unavailable');
+      if (!business.purchase('place', id, from)) return ui.notify('원래 부지를 쓸 수 없어요');
       land(id);
     });
   } else {
     if (home) visit('town');
     if (id === 'press' && combos(state).size === 1)
-      ui.notify('When the coin appears, tap the stand to collect.', null, 5500);
+      ui.notify('동전이 나타나면 가판대를 눌러 수금하세요.', null, 5500);
     else ui.buildNotice(placed, combo);
   }
   ui.checkSave();

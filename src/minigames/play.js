@@ -34,13 +34,13 @@ function attempt(panel, site, opened, finish, rematch, best) {
   const { game: g, update: step, tap } = round(site.kind);
   const practice = !finish;
   const goal = points(g.goal);
-  const practiceTitle = () => (g.score > best ? 'New best!' : 'Target beaten!');
+  const practiceTitle = () => (g.score > best ? '신기록!' : '목표 달성!');
   const reward = practice
-    ? `<b>Best ${points(best)} pts</b><small>No bonus in practice</small>`
-    : `<b>${icon('coin')} At least ${RUSH_FACTOR}× sales · ${minutes} min</b><small>Closing forfeits this rush</small>`;
+    ? `<b>최고 ${points(best)}점</b><small>연습에서는 보너스가 없어요</small>`
+    : `<b>${icon('coin')} ${RUSH_FACTOR}배 이상 판매 · ${minutes}분</b><small>닫으면 이번 러시를 포기해요</small>`;
   panel.innerHTML = `<div class="board enter rush-board">
-    <header>${alarm}<h2 id="panel-title">${practice ? 'Practice' : 'Rush Hour'}</h2>
-      <button class="tool exit" data-do="close" aria-label="${practice ? 'Close practice' : 'Close and forfeit this rush'}">${icon('x')}</button>
+    <header>${alarm}<h2 id="panel-title">${practice ? '연습' : '러시 아워'}</h2>
+      <button class="tool exit" data-do="close" aria-label="${practice ? '연습 닫기' : '닫고 이번 러시 포기'}">${icon('x')}</button>
     </header>
     <div class="rush-body">
       <div class="rush-intro">
@@ -75,28 +75,28 @@ function attempt(panel, site, opened, finish, rematch, best) {
     const high = Math.max(g.score, best);
     let title, message;
     if (g.result === 'time') {
-      title = 'Time’s up!';
+      title = '시간 종료!';
       const gap = g.goal - g.score;
       message = g.score
-        ? points(gap) + (gap === 1 ? ' pt' : ' pts') + ' short of ' + goal
-        : 'Score ' + goal + ' pts to win';
+        ? '목표 ' + goal + '점까지 ' + points(gap) + '점 부족'
+        : '이기려면 ' + goal + '점이 필요해요';
     } else if (!tier) {
-      title = 'Rush expired';
-      message = 'No bonus this visit';
+      title = '러시 종료';
+      message = '이번 방문은 보너스가 없어요';
     } else if (practice) {
       title = practiceTitle();
-      message = 'Best ' + points(high) + ' pts';
+      message = '최고 ' + points(high) + '점';
     } else {
-      title = 'Rush Hour won!';
-      message = icon('coin') + ' ' + tier + '× sales for ' + minutes + ' minutes';
+      title = '러시 아워 성공!';
+      message = icon('coin') + ' ' + tier + '배 판매 · ' + minutes + '분';
     }
     body.className = 'rush-result' + (tier ? ' victory' : '');
     body.innerHTML = `<div class="rush-medal">${icon(site.kind)}</div>
-      <h3>${title}</h3><b>${g.title} · ${points(g.score)} pts</b>
+      <h3>${title}</h3><b>${g.title} · ${points(g.score)}점</b>
       <p>${message}</p>
       <div class="rush-actions">
-        <button class="key ${practice ? 'ivory' : 'green'}" data-do="close">Back to village</button>
-        <button class="key ${practice ? 'green' : 'ivory'}" data-practice>${practice ? 'Play again' : 'Practice'}</button>
+        <button class="key ${practice ? 'ivory' : 'green'}" data-do="close">마을로 돌아가기</button>
+        <button class="key ${practice ? 'green' : 'ivory'}" data-practice>${practice ? '다시 하기' : '연습'}</button>
       </div>`;
     body.setAttribute('role', 'status');
     body.addEventListener('keydown', preventRepeat);
@@ -107,15 +107,15 @@ function attempt(panel, site, opened, finish, rematch, best) {
 
   function secure(earned) {
     if (!tier) {
-      exit.ariaLabel = 'Close';
+      exit.ariaLabel = '닫기';
       footer.classList.add('secured');
       pointsBox.classList.add('secured');
     }
     tier = earned;
     if (!practice) {
       const threshold = g.goal + (tier + 1 - RUSH_FACTOR) * RUSH_STEP;
-      const nextTier = tier < MAX_RUSH ? tier + 1 + '× at ' + points(threshold) : 'Maximum bonus';
-      footer.innerHTML = `<b>${icon('coin')} ${tier}× secured</b><small>${nextTier}</small>`;
+      const nextTier = tier < MAX_RUSH ? points(threshold) + '점에서 ' + (tier + 1) + '배' : '최대 보너스';
+      footer.innerHTML = `<b>${icon('coin')} ${tier}배 확보</b><small>${nextTier}</small>`;
     }
     if (!practice || best > g.score) pulse(footer.firstChild, { scale: [1, 1.1, 1] });
   }
@@ -137,7 +137,7 @@ function attempt(panel, site, opened, finish, rematch, best) {
     }
     if (lastChain !== g.chain) {
       lastChain = g.chain;
-      streak.textContent = 'Streak ' + lastChain;
+      streak.textContent = '연속 ' + lastChain;
       const text = multiplier(lastChain) + '×';
       if (factor.textContent !== text) factor.textContent = text;
       chain.classList.toggle('hot', lastChain >= 4);
@@ -166,7 +166,7 @@ function attempt(panel, site, opened, finish, rematch, best) {
     if (g.result) {
       if (!practice) finish(0);
       if (closed) return;
-      exit.ariaLabel = 'Close';
+      exit.ariaLabel = '닫기';
       reveal = setTimeout(result, 300);
     }
   }

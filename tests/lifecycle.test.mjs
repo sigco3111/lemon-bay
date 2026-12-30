@@ -310,7 +310,7 @@ noticeTest('a move without side effects names the building and offers Undo', () 
   const { state, id, moveNotice, notice } = screen();
   for (const key of [id, 'vault']) {
     moveNotice(key, [4.5, 0.5]);
-    textIs(notice, 'Moved ' + state.sites[key].name);
+    textIs(notice, state.sites[key].name + ' 이동함');
     equal(notice.children.at(-1).dataset.do, 'undo');
     equal(notice.classList.contains('move-summary'), false);
   }
@@ -329,22 +329,22 @@ noticeTest('drag hints only show changes to Lemonade Row, even with full tills',
     return combo.rateDelta;
   }
   equal(hint([0.5, 0.5], ''), 0);
-  for (const plot of [[-5.5, 5.5], [0.5, 15.5]]) equal(hint(plot, 'Lemonade Row lost'), 0);
+  for (const plot of [[-5.5, 5.5], [0.5, 15.5]]) equal(hint(plot, '레몬에이드 거리 해제'), 0);
   ui.placement(null);
   hidden(tag);
   const html = moveNotice(id, [0.5, 15.5], true);
-  match(html, /Moved Lemonade Stand 2.*Lost Lemonade Row.*Show more.*Time per sale.*2s → 3s.*Till full/s);
-  equal(html.match(/Time per sale/g).length, 3);
+  match(html, /레몬에이드 가판대 2 이동함.*레몬에이드 거리 상실.*자세히.*판매 주기.*2s → 3s.*계산대가 가득/s);
+  equal(html.match(/판매 주기/g).length, 3);
   hint([-5.5, 5.5], '');
-  hint([0.5, 0.5], 'Lemonade Row · 50% faster');
+  hint([0.5, 0.5], '레몬에이드 거리 · 50% 빨라짐');
 });
 
 noticeTest('move notifications distinguish lost discounts from income changes and respect price rounding', () => {
   const { moveNotice } = screen({ state: perkDistrict() });
   const costOnly = moveNotice('news-7', [-15.5, -13.5]);
-  match(costOnly, /Moved Newspaper Stall.*Higher upgrade cost.*Show more.*Industrial Supply.*25% → 15%.*\$29 → \$33/s);
-  match(moveNotice('market-9', [-6, -13]), /10% → 0%.*\$8 \(unchanged\)/s);
-  match(moveNotice('news-7', [-1.5, -17.5]), /Morning Edition.*\$242,250 → \$285,000.*\$29 → \$35/s);
+  match(costOnly, /신문 가판대 이동함.*업그레이드 비용 인상.*자세히.*산업 공급.*25% → 15%.*\$29 → \$33/s);
+  match(moveNotice('market-9', [-6, -13]), /10% → 0%.*\$8 \(변동 없음\)/s);
+  match(moveNotice('news-7', [-1.5, -17.5]), /조간 신문.*\$242,250 → \$285,000.*\$29 → \$35/s);
 });
 
 noticeTest('the Lucky Lemon sparkle follows the ghost and a temporary-save warning leaves the legendary prize visible', () => {
@@ -376,9 +376,9 @@ noticeTest('the Lucky Lemon sparkle follows the ghost and a temporary-save warni
   available = false;
   ui.buildNotice(id, link);
   ui.checkSave();
-  match(notice.innerHTML, /Legendary 100×.*Show more.*Lemonade Stand 2.*\$100 every 3s/s);
+  match(notice.innerHTML, /전설 100×.*자세히.*레몬에이드 가판대 2.*\$100 · 3초/s);
   doesNotMatch(notice.innerHTML, /undo|Lucky Lemon/i);
-  match(notice.children.at(-1).textContent, /temporary/);
+  match(notice.children.at(-1).textContent, /임시/);
 });
 
 noticeTest('the construction receipt reveals the real Legendary rate without exposing odds', () => {
@@ -390,8 +390,8 @@ noticeTest('the construction receipt reveals the real Legendary rate without exp
   const id = act(state, 'build', 'press', plot, rules);
   ui.buildNotice(id, link);
   const receipt = notice.innerHTML;
-  match(receipt, /Legendary 10×.*Village .*\+\$3\.33\/s.*Lucky Lemon.*\$10 every 3s/s);
-  match(receipt, /Show more/);
+  match(receipt, /전설 10×.*마을 .*\+\$3\.33\/s.*행운의 레몬.*\$10 · 3초/s);
+  match(receipt, /자세히/);
   doesNotMatch(receipt, /undo|odds|%|\+\$0\.33/i);
 });
 
@@ -727,8 +727,8 @@ test('the coach guide announces arrivals even during a boost and stays quiet on 
     at(state.rush.next);
     visible(guide);
     equal(guide.dataset.id, 'coach');
-    textIs(guide.querySelector('b'), 'Visitors arriving');
-    textIs(guide.querySelector('small'), 'Follow the coach');
+    textIs(guide.querySelector('b'), '손님 오는 중');
+    textIs(guide.querySelector('small'), '코치를 따라가세요');
     at(state.rush.at + OPEN);
     if (!i) winRush(state, id, 3000);
     at(state.rush.at + DEPART);

@@ -30,8 +30,8 @@ function press(pick) {
     return [...choices][pick(choices.size)];
   }
   return {
-    title: 'Citrus Splash',
-    hint: 'Tap a group of two or more',
+    title: '시트러스 스플래시',
+    hint: '같은 과일 두 개 이상을 한 번에 누르세요.',
     chainTime: 1250,
     cells,
     fruit: request(0),
@@ -59,8 +59,8 @@ function press(pick) {
 
 function news(pick) {
   return {
-    title: 'Paper Round',
-    hint: 'Deliver to red flags. Skip the blue decoys.',
+    title: '신문 배달',
+    hint: '빨간 깃발에 배달하세요. 파란 깃발은 함정이에요.',
     buttons: 6,
     chainTime: 950,
     target: pick(6),
@@ -101,8 +101,8 @@ function pizza(pick) {
     return order;
   };
   return {
-    title: 'Pizza Parade',
-    hint: 'Follow the ticket left to right. Finish it for a bonus.',
+    title: '피자 퍼레이드',
+    hint: '주문표를 왼쪽부터 순서대로 채우세요. 다 채우면 보너스예요.',
     buttons: 4,
     chainTime: 780,
     order: ticket(4),
@@ -127,8 +127,8 @@ function pizza(pick) {
 function coffee(pick) {
   const mark = () => 38 + pick(43);
   return {
-    title: 'Perfect Pour',
-    hint: 'Hold or tap twice. Stop on the green center line for extra points.',
+    title: '완벽한 따르기',
+    hint: '누르고 있거나 두 번 누르세요. 초록 중심선에 맞추면 점수가 더 커요.',
     chainTime: 1950,
     line: mark(),
     radius: 10,
@@ -166,8 +166,8 @@ function market(_, shuffle) {
     return shuffle([...products, ...products]);
   }
   return {
-    title: 'Market Pairs',
-    hint: 'Match pairs. Mistakes with two known crates cost 1s.',
+    title: '마켓 짝 맞추기',
+    hint: '같은 것끼리 짝을 맞추세요. 이미 본 상자끼리 틀리면 1초를 잃어요.',
     chainTime: 2350,
     cells: shelf(),
     found: [],
@@ -209,8 +209,8 @@ function market(_, shuffle) {
 
 function factory(pick) {
   return {
-    title: 'Crate Crane',
-    hint: 'Drop onto the top crate. Center hits score more.',
+    title: '상자 크레인',
+    hint: '맨 위 상자에 떨어뜨리세요. 가운데에 맞출수록 점수가 커요.',
     chainTime: 1550,
     stack: [50],
     offset: -pick(1250),
@@ -245,8 +245,8 @@ function factory(pick) {
 function tower(_, shuffle) {
   const panel = () => shuffle(Array.from({ length: 12 }, (_, i) => i + 1));
   return {
-    title: 'Express Lift',
-    hint: 'Tap the floors in order.',
+    title: '급행 엘리베이터',
+    hint: '층을 순서대로 누르세요.',
     chainTime: 1050,
     cells: panel(),
     index: 0,

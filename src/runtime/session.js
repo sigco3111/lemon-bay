@@ -218,7 +218,7 @@ function catchUp({ archivedAt, snapshot, paused }, now) {
 async function change(tx, run, action, id, name, at) {
   const latest = await readPointer(tx);
   if (latest?.revision !== run.revision)
-    throw Error('Another tab changed this village. Try again.');
+    throw Error('다른 탭에서 이 마을을 바꿨어요. 다시 시도해 주세요.');
   if (latest.activeMs > run.activeMs) {
     catchUp(run, latest.asOf);
     run.activeMs = run.saved = latest.activeMs;
@@ -289,7 +289,7 @@ export async function company(options = {}) {
   } catch (error) {
     if (options.store) throw error;
     // Never replace a real save with recovery data.
-    console.warn('Village storage unavailable. Playing temporarily.', error);
+    console.warn('저장 공간을 쓸 수 없어요. 임시로 플레이해요.', error);
     store?.close();
     return company({ store: memoryStorage(), now });
   }

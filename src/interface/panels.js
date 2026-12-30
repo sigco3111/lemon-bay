@@ -22,33 +22,33 @@ export function interfaceMarkup() {
   return `
   <div id="bubbles" aria-hidden="true"></div>
   <button id="first-stand" data-do="build" data-id="press" hidden>
-    <span>${icon('press')}<span>Lemonade Stand<b>Build free</b></span></span>
+    <span>${icon('press')}<span>레몬에이드 가판대<b>무료 건설</b></span></span>
   </button>
-  <button class="identity corner" data-do="town" aria-label="Center on village">
+  <button class="identity corner" data-do="town" aria-label="마을 중앙으로">
     ${icon('lemon')}
-    <span class="nameplate"><span class="headline">Lemon Bay</span>
+    <span class="nameplate"><span class="headline">레몬 베이</span>
       <span class="income">${icon('trend')}<span id="rate"></span></span>
     </span>
   </button>
-  <button class="wallet corner" data-do="open" data-id="vault" aria-label="Open vault">
+  <button class="wallet corner" data-do="open" data-id="vault" aria-label="금고 열기">
     ${icon('vault')}
     <span class="balance"><span class="limit">Vault 1</span><b class="money"></b><span class="unit" hidden></span></span>
   </button>
-  <button id="crew" class="launch corner" data-do="open" data-id="crew" aria-description="Hire or visit employees" hidden>
-    <span class="medal">${icon('crew-drill')}${icon('crew-mine')}</span><span class="label">Crew</span>
+  <button id="crew" class="launch corner" data-do="open" data-id="crew" aria-description="직원 고용·방문" hidden>
+    <span class="medal">${icon('crew-drill')}${icon('crew-mine')}</span><span class="label">직원</span>
   </button>
-  <nav aria-label="Village controls" class="toolbelt">
-    ${tool('map', 'map', 'Map overview (1)')}
-    <a class="tool" href="./wiki/" target="_blank" rel="noopener" aria-label="Lemon Bay Wiki (opens in a new tab)">${icon('book')}</a>
-    ${tool('out', 'minus', 'Zoom out')}${tool('in', 'plus', 'Zoom in')}
+  <nav aria-label="마을 조작" class="toolbelt">
+    ${tool('map', 'map', '지도 보기 (1)')}
+    <a class="tool" href="./wiki/" target="_blank" rel="noopener" aria-label="레몬 베이 위키 (새 탭에서 열림)">${icon('book')}</a>
+    ${tool('out', 'minus', '축소')}${tool('in', 'plus', '확대')}
   </nav>
   <button class="launch corner" id="shop" data-do="open" data-id="shop">
-    <span class="medal">${icon('press')}</span><span class="label">Shop</span>
+    <span class="medal">${icon('press')}</span><span class="label">상점</span>
   </button>
   <span id="row-hint" role="status" hidden></span>
   <div id="income-changes" hidden></div>
   <div id="combo-pins" aria-hidden="true"></div>
-  <section id="combo-inspection" aria-label="Perk details" hidden></section>
+  <section id="combo-inspection" aria-label="특전 정보" hidden></section>
   <div id="placement" hidden>
     <div class="instructions" role="status" hidden><span class="plot-tip"></span></div>
     <div class="drop-actions">${button('cancel', '', 'ivory', icon('x'))}
@@ -61,16 +61,16 @@ export function interfaceMarkup() {
 // compares businesses. Keep the unit attached to the number on small screens.
 function earnings({ batch, period }) {
   const seconds = Math.round(period) / 1000;
-  return `<span class="earnings">${icon('coin')}<b aria-label="${cash(batch)}">${compactCash(batch)}</b><span><span aria-hidden="true">/ </span><span class="sr"> every </span>${seconds}s</span></span>`;
+  return `<span class="earnings">${icon('coin')}<b aria-label="${cash(batch)}">${compactCash(batch)}</b><span><span aria-hidden="true">/ </span><span class="sr">${seconds}초마다 </span>${seconds}초</span></span>`;
 }
 
 function forecast(state, kind, rules) {
   const slots = htmlList(upcoming(state, kind, rules), ({ owned }, i) => {
     const rewards = Object.keys(owned).map(key => perks[key]);
-    const detail = rewards.map(perk => perk.name).join(' + ') || 'No previewed perks';
+    const detail = rewards.map(perk => perk.name).join(' + ') || '아직 예고된 특전 없음';
     return `<span class="roll" role="img" aria-label="${i + 1}. ${detail}">${htmlList(rewards, badge)}</span>`;
   });
-  return div('rolls', '<b>Next 3</b>' + slots);
+  return div('rolls', '<b>다음 3</b>' + slots);
 }
 
 function store(state, rules) {
@@ -94,18 +94,18 @@ function store(state, rules) {
   const cards = htmlList(offers, ({ kind, price, count, minimum }, i) => {
     const { title, size, color } = catalog[kind];
     const stats = production(kind);
-    const priceLabel = price ? 'Build ' + cost(price) : 'Build free';
+    const priceLabel = price ? cost(price) + ' 건설' : '무료 건설';
     return `<article class="product ${color}${i ? '' : ' featured'}">
       ${div('artboard', icon(kind))}
       <div class="product-name">
         <h3>${title}</h3>
-        <small>${size}×${size} tiles${count ? '<span>' + count + ' built</span>' : ''}</small>
+        <small>${size}×${size} 칸${count ? '<span>' + count + '개 건설됨</span>' : ''}</small>
       </div>
       <div class="shop-stats">
         ${earnings(stats)}
-        <span class="capacity">Capacity <b>${cash(stats.capacity)}</b></span>
+        <span class="capacity">수용량 <b>${cash(stats.capacity)}</b></span>
       </div>
-      ${button('build', kind, 'green', priceLabel, minimum, 'Build ' + title + ' for ' + (price ? cash(price) : 'free'))}
+      ${button('build', kind, 'green', priceLabel, minimum, title + ' 건설 · ' + (price ? cash(price) : '무료'))}
       ${forecast(state, kind, rules)}
     </article>`;
   });
@@ -115,17 +115,17 @@ function store(state, rules) {
 export function employee(state, id, small = false, detailsOnly = false) {
   const { kind, auto, manager, name, level } = state.sites[id];
   const { hire, color } = catalog[kind];
-  const status = auto ? 'Auto-collecting' : 'Paused';
+  const status = auto ? '자동 수금' : '일시정지';
   const building = escape(name);
   const action = manager
-    ? button('toggle', id, auto ? 'ivory' : 'green', auto ? 'Pause' : 'Resume')
-    : button('hire', id, small ? 'ivory' : 'green', 'Hire ' + cost(hire), hire);
-  const title = manager ? employeeFor(id).name : small ? 'Auto-collect' : building;
-  const caption = small ? (manager ? status : 'Even while away') : manager ? building : 'Level ' + level;
+    ? button('toggle', id, auto ? 'ivory' : 'green', auto ? '중지' : '재개')
+    : button('hire', id, small ? 'ivory' : 'green', cost(hire) + ' 고용', hire);
+  const title = manager ? employeeFor(id).name : small ? '자동 수금' : building;
+  const caption = small ? (manager ? status : '자리를 비워도') : manager ? building : '레벨 ' + level;
   const visit =
     manager && !small
       ? `<span class="status${auto ? ' working' : ''}">${status}</span>` +
-        tool('visit-employee', 'focus', 'Visit ' + title + ' at ' + building, id)
+        tool('visit-employee', 'focus', building + '에서 ' + title + ' 방문', id)
       : '';
   const details = div('employee-name', `<b>${title}</b><small${small && auto ? ' class="working"' : ''}>${caption}</small>`) +
     visit + action;
@@ -138,23 +138,23 @@ export function employee(state, id, small = false, detailsOnly = false) {
 
 function roster(state) {
   const sites = businesses(state);
-  if (!sites.length) return '<p class="empty">Build a stand to start hiring.</p>';
+  if (!sites.length) return '<p class="empty">가판대를 지으면 직원을 고용할 수 있어요.</p>';
   const hired = [], vacancies = [];
   for (const id of sites) (state.sites[id].manager ? hired : vacancies).push(id);
   const section = (title, ids) => !ids.length ? '' :
     `<section><h3>${title} <span>${ids.length}</span></h3>
       ${htmlList(ids, id => employee(state, id))}</section>`;
   return `<div class="roster">
-    ${section('Employees', hired)}
-    ${section('Open positions', vacancies)}
+    ${section('직원', hired)}
+    ${section('채용 중', vacancies)}
   </div>`;
 }
 
 function siteTools(id) {
   return `<div class="site-actions">
-    ${tool('locate', 'focus', 'Find on map', id)}
-    ${tool('move', 'move', 'Move building', id)}
-    ${id === 'vault' ? '' : tool('remove', 'demolish', 'Demolish building', id)}
+    ${tool('locate', 'focus', '지도에서 찾기', id)}
+    ${tool('move', 'move', '건물 이동', id)}
+    ${id === 'vault' ? '' : tool('remove', 'demolish', '건물 철거', id)}
   </div>`;
 }
 
@@ -162,7 +162,7 @@ function hall(state) {
   const level = state.sites.vault.level;
   const current = vaultInfo(state), { fee, capacity } = current;
   const next = vaultTerms(level + 1);
-  const unlock = ({ maxLevel, limit }) => maxLevel ? 'Shop level ' + maxLevel : cash(limit) + ' per upgrade';
+  const unlock = ({ maxLevel, limit }) => maxLevel ? '상점 레벨 ' + maxLevel : '업그레이드당 ' + cash(limit);
   const caps = htmlList(shops, kind => {
     const spec = catalog[kind];
     return `<li><span>${spec.title}</span><b>${levelLimit(spec, level)} → ${levelLimit(spec, level + 1)}</b></li>`;
@@ -170,41 +170,41 @@ function hall(state) {
   const holdings = htmlList(businesses(state), id => {
     const { kind, name, level } = state.sites[id];
     return `<button class="holding" data-do="open" data-id="${id}">${icon(kind)}` +
-      `<span>${escape(name)}<small>Level ${level}${holdingCombo(state, id)}</small></span>` +
+      `<span>${escape(name)}<small>레벨 ${level}${holdingCombo(state, id)}</small></span>` +
       `<b data-ready="${id}"></b>${icon('arrow')}</button>`;
   });
   return `<div class="vault-overview royal">
     ${div('artboard', icon('vault'))}
     <div class="vault-balance">
-      <div><span>Vault level ${level}</span><strong id="stored"></strong>
-        <small>of ${cash(capacity)}</small></div>
+      <div><span>금고 레벨 ${level}</span><strong id="stored"></strong>
+        <small>/ ${cash(capacity)}</small></div>
       ${siteTools('vault')}
     </div>
     <div class="totals">
-      <div>Ready to collect<b id="pending"></b></div>
-      <div>Crew deposits<b id="automated"></b></div>
+      <div>수금 대기<b id="pending"></b></div>
+      <div>직원 입금<b id="automated"></b></div>
     </div>
   </div>
   <section class="vault-upgrade">
     <div class="vault-room"><div class="progress" aria-hidden="true"><i id="vault-fill"></i></div><span id="full-in"></span></div>
-    <div class="vault-next"><div><h3>Vault level ${level + 1}</h3><small>Holds ${cash(next.capacity)}</small></div>
-      ${button('upgrade-vault', 'vault', 'green', 'Upgrade ' + cost(fee), fee, 'Upgrade Vault for ' + cash(fee))}
+    <div class="vault-next"><div><h3>금고 레벨 ${level + 1}</h3><small>최대 ${cash(next.capacity)}</small></div>
+      ${button('upgrade-vault', 'vault', 'green', cost(fee) + ' 업그레이드', fee, '금고 업그레이드 · ' + cash(fee))}
     </div>
     <details><summary>${unlock(current)} → ${unlock(next)}</summary>
-      <small>Shop limits before discounts. Each level is purchased separately.</small>
+      <small>할인 전 상점 한도예요. 레벨은 각각 구매해요.</small>
       <ul>${caps}</ul>
     </details>
   </section>
   <div class="holdings">
-    ${holdings || button('open', 'shop', 'green', 'Visit shop')}
+    ${holdings || button('open', 'shop', 'green', '상점 가기')}
   </div>`;
 }
 
 function upgrade(state, id, count, { cost: price, levels, limit }) {
   const { level, auto, kind } = state.sites[id];
   if (!levels) return `<footer class="max-level">
-    <span>Level ${level} reached<small>Upgrade the Vault for more levels</small></span>
-    ${button('open', 'vault', 'green', 'View Vault')}</footer>`;
+    <span>레벨 ${level} 도달<small>금고를 업그레이드하면 레벨이 더 열려요</small></span>
+    ${button('open', 'vault', 'green', '금고 보기')}</footer>`;
   const next = level + levels,
     stats = saleStats(state, id, next);
   const remaining = limit - level;
@@ -212,15 +212,15 @@ function upgrade(state, id, count, { cost: price, levels, limit }) {
   const pay = compactCash(saleStats(state, id, milestone).batch);
   function option(n) {
     const gain = Math.min(n, remaining);
-    return `<button type="button" data-do="count" data-n="${n}" aria-label="${gain} ${gain === 1 ? 'level' : 'levels'}" aria-pressed="${n === count}">+${gain}</button>`;
+    return `<button type="button" data-do="count" data-n="${n}" aria-label="${gain}레벨" aria-pressed="${n === count}">+${gain}</button>`;
   }
   return `<footer>
     <div class="next-level">
-      <b>Level ${next}</b><small class="milestone">Level ${milestone} pays ${pay} per sale</small>
-      <div>${earnings(stats)}${auto ? '' : `<span class="capacity">${compactCash(stats.capacity)} max</span>`}</div>
+      <b>레벨 ${next}</b><small class="milestone">레벨 ${milestone}에서 판매당 ${pay}</small>
+      <div>${earnings(stats)}${auto ? '' : `<span class="capacity">최대 ${compactCash(stats.capacity)}</span>`}</div>
     </div>
-    ${remaining > 1 ? `<div class="quantities" role="group" aria-label="Upgrade by">${option(1)}${option(5)}</div>` : ''}
-    ${button('invest', id, 'green', 'Upgrade ' + cost(price), price)}
+    ${remaining > 1 ? `<div class="quantities" role="group" aria-label="업그레이드 단위">${option(1)}${option(5)}</div>` : ''}
+    ${button('invest', id, 'green', cost(price) + ' 업그레이드', price)}
   </footer>`;
 }
 
@@ -231,11 +231,11 @@ function management(state, id, count) {
   const ready = auto
     ? ''
     : `<div class="collection">
-    <div><small>Ready</small><div class="available"><b id="held"></b><span> / ${compactCash(stats.capacity)}</span></div></div>
-    ${button('collect', id, 'golden', 'Collect')}
+    <div><small>대기</small><div class="available"><b id="held"></b><span> / ${compactCash(stats.capacity)}</span></div></div>
+    ${button('collect', id, 'golden', '수금')}
   </div>`;
   return `<div class="management ${catalog[kind].color}${auto ? ' automatic' : ''}">
-    <div class="artboard"><span class="tag">Level ${level}</span>${icon(kind)}</div>
+    <div class="artboard"><span class="tag">레벨 ${level}</span>${icon(kind)}</div>
     <div class="ledger">
       ${div('sale', earnings(stats))}
       <div class="cycle"><div class="progress" aria-hidden="true"><i></i></div><span class="time-left"></span></div>
@@ -247,40 +247,41 @@ function management(state, id, count) {
 
 function demolition(state, id) {
   const site = state.sites[id];
-  const loss = [`the level ${site.level} building`];
-  if (site.manager) loss.push('its employee');
-  if (!site.auto) loss.push('any uncollected cash');
+  const loss = [`레벨 ${site.level} 건물`];
+  if (site.manager) loss.push('직원');
+  if (!site.auto) loss.push('아직 수금하지 않은 돈');
   const last = loss.pop();
   return `<div class="demolition">${icon(site.kind)}
-    <h3>Demolish ${escape(site.name)}?</h3>
-    <p>You’ll lose ${loss.length ? loss.join(', ') + ' and ' : ''}${last}. No refund.</p>
+    <h3>${escape(site.name)} 철거할까요?</h3>
+    <p>${loss.length ? loss.join(', ') + '와 ' : ''}${last}을(를) 잃어요. 환불은 없어요.</p>
     ${comboLoss(state, id)}
-    <div>${button('keep', id, 'ivory', 'Cancel')}
-    ${button('demolish', id, 'danger', icon('demolish') + ' Demolish')}</div></div>`;
+    <div>${button('keep', id, 'ivory', '취소')}
+    ${button('demolish', id, 'danger', icon('demolish') + ' 철거')}</div></div>`;
 }
 
+const menuNames = { shop: '상점', crew: '직원', vault: '금고' };
 const menus = { shop: store, crew: roster, vault: hall };
 function menuTabs(page) {
   const tabs = htmlList(Object.keys(menus), id => {
     const selected = page === id;
-    return `<button ${selected ? 'id="panel-title"' : ''} data-id="${id}" data-do="tab" aria-pressed="${selected}">${id[0].toUpperCase() + id.slice(1)}</button>`;
+    return `<button ${selected ? 'id="panel-title"' : ''} data-id="${id}" data-do="tab" aria-pressed="${selected}">${menuNames[id]}</button>`;
   });
-  return `<nav class="tabs" aria-label="Village menus">${tabs}</nav>`;
+  return `<nav class="tabs" aria-label="마을 메뉴">${tabs}</nav>`;
 }
 
 export function panelMarkup(state, page, back, count = 1, removing = false, rules = {}) {
   const site = state.sites[page];
   const business = site && page !== 'vault';
   const header = business
-    ? `${back && !removing ? tool('back', 'back', 'Back') : ''}<h2 id="panel-title">${removing ? 'Confirm demolition' : escape(site.name)}</h2>`
+    ? `${back && !removing ? tool('back', 'back', '뒤로') : ''}<h2 id="panel-title">${removing ? '철거 확인' : escape(site.name)}</h2>`
     : menuTabs(page);
-  const balance = `<span class="budget" role="group" aria-label="Vault balance">${icon('vault')}<span class="money"></span></span>`;
+  const balance = `<span class="budget" role="group" aria-label="금고 잔액">${icon('vault')}<span class="money"></span></span>`;
   const body = removing ? demolition(state, page)
     : business ? management(state, page, count) : menus[page](state, rules);
   return `<div class="board ${removing ? 'warning' : business ? 'managing' : 'menu ' + page + '-menu'}">
     <header>
       ${header}${!site ? balance : ''}
-      <button data-do="close" type="button" class="tool exit" aria-label="Close">${icon('x')}</button>
+      <button data-do="close" type="button" class="tool exit" aria-label="닫기">${icon('x')}</button>
     </header>
     ${business && !removing ? div('tray', siteTools(page) + balance) : ''}
     ${div('pages', body)}

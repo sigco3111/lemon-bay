@@ -1,15 +1,15 @@
 // Small vector stamps shared by the fruit board, shop crates and pizza orders.
 export const goods = [
-  'Lemon',
-  'Strawberry',
-  'Grapes',
-  'Pear',
-  'Carrot',
-  'Bread',
-  'Pepperoni',
-  'Basil',
-  'Mushroom',
-  'Olives',
+  '레몬',
+  '딸기',
+  '포도',
+  '배',
+  '당근',
+  '빵',
+  '페퍼로니',
+  '바질',
+  '버섯',
+  '올리브',
 ];
 const leaf = '<path fill="#75c332" d="M31 17Q14 15 14 3Q30 0 31 17Z"/>';
 const stamps = [

@@ -3,13 +3,16 @@
 @import '../minigames/minigames.css';
 
 @font-face{font-family:Nunito;src:url('../../vendor/fonts/nunito-800.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Noto Sans KR';src:url('../../vendor/fonts/noto-sans-kr-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Noto Sans KR';src:url('../../vendor/fonts/noto-sans-kr-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Noto Sans KR';src:url('../../vendor/fonts/noto-sans-kr-800.woff2') format('woff2');font-weight:800;font-display:swap}
 @font-face{font-family:'Bay Display';src:url('../../vendor/fonts/bay-display.woff2') format('woff2');font-display:swap}
 
 :root{
   font:800 16px/1.24 system-ui,sans-serif;
   font-synthesis:none;
-  --body:Nunito,system-ui,sans-serif;
-  --display:'Bay Display','Arial Rounded MT Bold',sans-serif;
+  --body:'Noto Sans KR',Nunito,system-ui,sans-serif;
+  --display:'Noto Sans KR','Bay Display','Arial Rounded MT Bold',sans-serif;
   --ink:#38292a;
   --quiet:#74593e;
   --night:#2d2730;
@@ -21,6 +24,7 @@
   color:var(--ink);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#hud,#panel,#notice,#placement,noscript{word-break:keep-all;overflow-wrap:break-word}
 [hidden]{display:none!important}
 html,body,#scene-root,#hud,#arrival{
   margin:0;position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;
@@ -382,7 +386,7 @@ b,strong{font-weight:800}
   -webkit-text-stroke:2px #49312b;paint-order:stroke fill;text-shadow:0 1px #49312b
 }
 .product-name small{position:absolute;left:5%;top:5cqw;display:grid;gap:4px;text-align:left}
-.product-name small span{font:800 clamp(10px,6.2cqw,13px)/1 Nunito,sans-serif}
+.product-name small span{font:800 clamp(10px,6.2cqw,13px)/1 'Noto Sans KR',Nunito,sans-serif}
 .shop-stats{display:grid;justify-items:center;gap:1px;padding:4px 0 7px;color:var(--quiet)}
 .product .earnings{font-size:clamp(11px,7.4cqw,16px)}
 .product .earnings b{font-size:clamp(12px,8.3cqw,18px)}
@@ -515,7 +519,7 @@ b,strong{font-weight:800}
 }
 .holding b{font-weight:400;color:var(--quiet)}
 .holding .ready{color:#497817}
-.holding small{display:block;color:var(--quiet);font:800 13px/1.2 Nunito,sans-serif;margin-top:2px}
+.holding small{display:block;color:var(--quiet);font:800 13px/1.2 'Noto Sans KR',Nunito,sans-serif;margin-top:2px}
 .holding .model{width:56px;filter:drop-shadow(0 2px 1px #7346354d)}
 .empty{text-align:center;color:var(--quiet);margin:16px}
 .demolition{text-align:center;padding-top:4px}
@@ -846,7 +850,7 @@ b,strong{font-weight:800}
 .drop-actions>div,.combo-card>span:nth-child(2),.vault-balance>div:first-child,
 .vault-upgrade,.totals>div,.available,.next-level{min-width:0;overflow-wrap:anywhere}
 .vault-upgrade h3{font:21px/1.15 var(--display)}
-.vault-upgrade small,.milestone,.max-level small{color:var(--quiet);font:800 14px/1.25 Nunito,sans-serif;display:block}
+.vault-upgrade small,.milestone,.max-level small{color:var(--quiet);font:800 14px/1.25 'Noto Sans KR',Nunito,sans-serif;display:block}
 .vault-room{color:#655237;font-size:13px}
 .vault-room .progress{height:13px}
 .vault-next{margin:12px 0;flex-wrap:wrap}
@@ -889,7 +893,7 @@ b,strong{font-weight:800}
 }
 /* Keep line height and padding in sync with the roof collision boxes. */
 #income-changes span{
-  border-radius:8px;padding:2px 6px;text-align:center;font:800 13px/15px Nunito,sans-serif;
+  border-radius:8px;padding:2px 6px;text-align:center;font:800 13px/15px 'Noto Sans KR',Nunito,sans-serif;
   font-variant-numeric:tabular-nums
 }
 #income-changes .sparkle{width:14px;height:14px;margin-left:4px;vertical-align:-2px;color:#ffed91;stroke-width:1}
@@ -897,7 +901,7 @@ b,strong{font-weight:800}
 #income-changes .gain,#row-hint.active{color:#d5ffa4}
 #income-changes .loss{color:#ffb59b}
 #income-changes .gain small.gain,#income-changes .loss small.loss{color:#ffefcd}
-#row-hint{font:800 12px/14px Nunito,sans-serif;padding:3px 8px;border-radius:10px}
+#row-hint{font:800 12px/14px 'Noto Sans KR',Nunito,sans-serif;padding:3px 8px;border-radius:10px}
 
 #notice.move-summary .gain{color:#caff88}
 #notice.move-summary .loss{color:#ffad98}

@@ -67,7 +67,7 @@ test('all seven trades have assigned uniforms and move their own tools without c
     const { root, employee } = town.models[id];
     const worker = employee.root, profile = employeeFor(id);
     equal(worker.name, profile.name);
-    ok(roster.includes(`Visit ${worker.name} at ${state.sites[id].name}`));
+    ok(roster.includes(`${state.sites[id].name}에서 ${worker.name} 방문`));
     equal(worker.parent, root);
     equal(employee.focus().home, root);
     equal(employee.who.role, state.sites[id].kind);
@@ -157,7 +157,7 @@ test('duplicate stands share the building and give each employee an independent 
   equal(town.hit(down(10.5, 10.5)), undefined);
   equal(pick(moved), undefined);
   equal(town.models[b].employee.root, peer);
-  doesNotMatch(panelMarkup(s, 'crew'), /Visit Pip/);
+  doesNotMatch(panelMarkup(s, 'crew'), /Pip 방문/);
 });
 
 test('greetings interrupt real shifts without a sudden half-turn or a change of workplace', () => {

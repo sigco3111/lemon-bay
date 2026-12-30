@@ -117,8 +117,8 @@ test('demolition permanently removes only the chosen site and can never strand a
 
 test('every business can be built repeatedly, filled, collected, staffed, improved and restored', () => {
   deepEqual(shops.map(id => catalog[id].title), [
-    'Lemonade Stand', 'Newspaper Stall', 'Pizza Shop', 'Coffee Shop',
-    'Supermarket', 'Factory', 'Corporate Tower',
+    '레몬에이드 가판대', '신문 가판대', '피자 가게', '커피숍',
+    '슈퍼마켓', '공장', '기업 타워',
   ]);
   const s = funded();
   for (const kind of shops) {

@@ -21,7 +21,9 @@ function stem(group, compact) {
   return (prefix + tens[t] + hundreds[h]).slice(0, -1);
 }
 
+const koreanScale = { 1: '백만', 2: '십억', 3: '조' };
 function unit(index, compact) {
+  if (!compact && koreanScale[index]) return koreanScale[index];
   // Beyond 999, join groups of three digits using the Conway–Wechsler convention.
   // Distinct compact labels keep huge costs unambiguous even on small buttons.
   let name = stem(index % 1000, compact) + (compact ? '' : 'illion');

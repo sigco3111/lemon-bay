@@ -7,11 +7,11 @@ export const faces = ['press', 'mine', 'drill', 'works'];
 // Link the roster, the shop panel and the figure on the plot by the
 // permanent establishment id. Moving a shop never reassigns its worker.
 export const names = `Pip Flint Viola Poppy Ash Rowan Clover Basil Rue Oak Ivy Theo Robin Alder Hazel Leo
-Nora Finn Ginger Felix Nico Lina Pearl Elio Milo Rose Sage Iris Jules Maple Coco Hugo
-Mina Alfie Cleo Nova Kai Tilly Ollie Mabel Amara Otto Mira Sunny Dax Hana Arlo Esme
-Taj Ada Remy Suki Ravi Daisy Zuri Oscar Luna Rafi Ines Louis Eden Asha Zane Bea
-Sam Tessa Atlas Noa Anya Luca Indie Koji Selma Ezra Alma Rio Yara Ari Dot Tala`.split(/\s+/);
-const family = 'Brook Reed Vale Shore Finch Hill Frost'.split(' ');
+노라 핀 진저 펠릭스 니코 리나 펄 엘리오 마일로 로즈 세이지 아이리스 줄스 메이플 코코 휴고
+미나 앨피 클레오 노바 카이 틸리 올리 메이블 아마라 오토 미라 서니 댁스 하나 알로 에스메
+타지 에이다 레미 수키 라비 데이지 주리 오스카 루나 라피 이네스 루이 에덴 아샤 제인 비
+샘 테사 아틀라스 노아 안야 루카 인디 코지 셀마 에즈라 알마 리오 야라 아리 닷 탈라`.split(/\s+/);
+const family = '브룩 리드 베일 쇼어 핀치 힐 프로스트'.split(' ');
 export function employeeFor(id) {
   const start = id.indexOf('-') + 1;
   const n = id.slice(start) - 1;

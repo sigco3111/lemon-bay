@@ -32,7 +32,7 @@ function addPrompt(hint, className) {
   return hint.lastChild;
 }
 
-const fruitNames = ['lemons', 'strawberries', 'grapes', 'pears'];
+const fruitNames = ['레몬', '딸기', '포도', '배'];
 
 function press(field, g, hint) {
   const order = addPrompt(hint, 'order-fruit');
@@ -77,7 +77,7 @@ function press(field, g, hint) {
           for (const j of group) groups[j] = group;
         }
         const size = groups[i].length;
-        const label = goods[value] + (size > 1 ? ', group of ' + size : ', single');
+        const label = goods[value] + (size > 1 ? ' 묶음 ' + size + '개' : ' 하나');
         if (el.ariaLabel !== label) el.ariaLabel = label;
         if (from < i) {
           const rows = (i - from) / 5;
@@ -110,7 +110,7 @@ function news(field, g) {
       switched = g.switched;
       homes.forEach((home, i) => {
         const decoy = target >= 0 && i === g.decoy;
-        const label = 'House ' + (i + 1) + (i === target ? ', red flag' : decoy ? ', blue flag' : '');
+        const label = '집 ' + (i + 1) + (i === target ? ', 빨간 깃발' : decoy ? ', 파란 깃발' : '');
         if (home.ariaLabel === label) return;
         home.classList.toggle('flag', i === target);
         home.classList.toggle('decoy', decoy);
@@ -142,7 +142,7 @@ function pizza(field, g) {
     if (!fresh && (!changed || g.feedback.points < 0)) return;
     if (fresh) {
       order = g.order;
-      label = 'Order. ' + order.map((n) => goods[n + 6]).join(', ') + '. Next ';
+      label = '주문: ' + order.map((n) => goods[n + 6]).join(', ') + '. 다음: ';
       ticket.innerHTML = order.map((n) => `<span>${food(6 + n)}</span>`).join('');
       pie.replaceChildren();
       pulse(pie, { transform: ['translateX(-70%) rotate(-16deg)', 'none'] }, 115);
@@ -150,7 +150,7 @@ function pizza(field, g) {
     const served = g.index === order.length;
     if (g.index) ticket.children[g.index - 1].className = 'added';
     if (!served) ticket.children[g.index].className = 'needed';
-    ticket.ariaLabel = served ? 'Pizza served' : label + goods[6 + order[g.index]];
+    ticket.ariaLabel = served ? '피자 서빙 완료' : label + goods[6 + order[g.index]];
     field.classList.toggle('serving', served);
     if (!g.index) return;
     const angle = (2 * Math.PI * (g.index - 1)) / order.length;
@@ -186,8 +186,8 @@ function coffee(field, g) {
       band.setAttribute('transform', 'translate(0 ' + (118 - line * 1.1) + ') scale(1 ' + radius / 11 + ')');
       stream.classList.toggle('on', pouring);
       key.classList.toggle('stop-pour', pouring);
-      key.textContent = pouring ? 'Stop' : 'Pour';
-      cup.ariaLabel = key.textContent + ' · Aim for ' + line + '%';
+      key.textContent = pouring ? '멈추기' : '따르기';
+      cup.ariaLabel = key.textContent + ' · 목표 ' + line + '%';
     }
     const ready = pouring && g.inBand;
     if (aligned !== ready) {
@@ -221,10 +221,10 @@ function market(field, g) {
       if (found) pulse(face, { scale: [1, 1.09, 1] }, 225);
       el.className = style;
       el.ariaLabel = found
-        ? goods[g.cells[i]] + ', paired'
+        ? goods[g.cells[i]] + ', 짝 맞춤'
         : open
           ? goods[g.cells[i]]
-          : 'Crate ' + (i + 1) + (seen ? ', seen' : '');
+          : '상자 ' + (i + 1) + (seen ? ', 확인함' : '');
       const value = open ? String(g.cells[i]) : '';
       if (el.value !== value) {
         el.value = value;
@@ -243,7 +243,7 @@ function factory(field, g) {
       `<span class="dock"></span><span class="tower-blocks"></span>
       <span class="traveller"><span class="cargo sling"></span><span class="plumb"></span></span>
       <span class="cargo tumble"></span><span class="key golden">Drop</span>`,
-      'Drop crate',
+      '상자 떨어뜨리기',
     ),
     'button,.tower-blocks,.traveller,.plumb,.tumble',
   );
@@ -313,12 +313,12 @@ function tower(field, g, hint) {
   let panel;
   return (t, changed) => {
     if (panel === g.cells && (!changed || g.feedback.points < 0)) return;
-    next.textContent = g.index === 12 ? 'Clear!' : (g.down ? 'Down ' : 'Up ') + g.next;
+    next.textContent = g.index === 12 ? '완료!' : (g.down ? '아래 ' : '위 ') + g.next;
     floors.forEach((el, i) => {
       const n = g.cells[i];
       if (panel !== g.cells) {
         el.firstChild.textContent = n;
-        el.ariaLabel = 'Floor ' + n;
+        el.ariaLabel = n + '층';
       }
       const lit = g.down ? n > g.next : n < g.next;
       if (el.ariaPressed === String(lit)) return;
@@ -355,7 +355,7 @@ export function board(field, game, hint) {
       target.classList.add('miss');
       pulse(target.firstChild, { translate: ['-3px', '3px', '-2px', '2px', '0'] }, 155);
     }
-    const side = kind === 'coffee' ? (game.fill < game.lastLine ? 'Low ' : 'High ') : '';
+    const side = kind === 'coffee' ? (game.fill < game.lastLine ? '적음 ' : '많음 ') : '';
     pop.textContent = miss ? side + '−1s' : '+' + f.points;
     target.append(pop);
     fly(pop, ['translateY(20%) scale(.85)', 'translateY(-16%) scale(1.06)', 'translateY(-36%)'], 440);

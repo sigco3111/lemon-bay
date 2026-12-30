@@ -59,7 +59,7 @@ test('no empty village visits, no extra plots and one stable, rotating shop per 
   advance(s, 900000000);
   equal(s.rush, null);
   equal(offer(s), null);
-  match(obstruction(s, 'press', [-23.5, 0.5]), /Outside/);
+  match(obstruction(s, 'press', [-23.5, 0.5]), /건설 구역 밖/);
   const start = s.time;
   s.coins = 1_000_000n;
   const shops = ['press', 'press', 'news', 'tower'].map((kind, i) =>

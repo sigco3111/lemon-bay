@@ -461,12 +461,12 @@ test('shop forecasts rolls separately from base stats while crew stays neutral',
   }
   const id = build(s, 'press', lot, 0);
   const detail = plain(panelMarkup(s, id));
-  match(detail, /\$100.*\$500.*Perks.*Legendary.*Permanent.*100×.*Level 2.*\$200.*\$1,000/);
+  match(detail, /\$100.*\$500.*특전.*전설.*영구.*100×.*레벨 2.*\$200.*\$1,000/);
   doesNotMatch(detail, /Avg sale/);
   hire(s, id);
-  match(plain(panelMarkup(s, 'vault')), /Legendary 100×/);
+  match(plain(panelMarkup(s, 'vault')), /전설 100×/);
   doesNotMatch(panelMarkup(s, 'crew'), /Legendary|100×/i);
-  match(plain(panelMarkup(s, id, null, 1, true)), /100× legendary bonus will be lost forever/);
+  match(plain(panelMarkup(s, id, null, 1, true)), /전설 100× 보너스를 영구히 잃어요/);
   doesNotMatch(panelMarkup(s, 'press-1', null, 1, true), /legendary-loss/);
 });
 

@@ -8,22 +8,22 @@ export const legendaryTiers = [
 const ODDS_STEP = 10, MAX_HALVINGS = 4;
 export const perks = {
   legendary: {
-    name: 'Legendary',
+    name: '전설',
     effect: 'multiplier',
     tiers: legendaryTiers,
     odds: { press: 5, news: 4.5, pizza: 4, coffee: 3.5, market: 1.5, factory: 0.5, tower: 0.1 },
   },
-  rushHour: { name: 'Rush Hour', effect: 'multiplier', factor: 10, duration: 600000 },
-  luckyLemon: { name: 'Lucky Lemon', source: 'press', effect: 'luck', percent: 50 },
+  rushHour: { name: '러시 아워', effect: 'multiplier', factor: 10, duration: 600000 },
+  luckyLemon: { name: '행운의 레몬', source: 'press', effect: 'luck', percent: 50 },
   lemonadeRow: {
-    name: 'Lemonade Row',
+    name: '레몬에이드 거리',
     kinds: ['press', 'press', 'press'],
     odds: { press: 40 },
     effect: 'speed',
     percent: 50,
   },
   lunchRush: {
-    name: 'Lunch Rush',
+    name: '점심 러시',
     kinds: ['pizza', 'coffee'],
     recipients: ['factory', 'tower'],
     odds: { pizza: 35, coffee: 25 },
@@ -31,28 +31,28 @@ export const perks = {
     percent: 25,
   },
   morningEdition: {
-    name: 'Morning Edition',
+    name: '조간 신문',
     kinds: ['news', 'tower'],
     odds: { news: 40, tower: 15 },
     effect: 'upgrade',
     percent: 15,
   },
   localSupply: {
-    name: 'Local Supply',
+    name: '지역 공급',
     kinds: ['factory', 'market'],
     odds: { factory: 20, market: 30 },
     effect: 'sale',
     percent: 20,
   },
   industrialSupply: {
-    name: 'Industrial Supply',
+    name: '산업 공급',
     odds: { factory: 30, market: 20 },
     effect: 'upgrade',
     percent: 10,
   },
   // Recomputed from the layout, never rolled or copied into a save.
   corporateSponsorship: {
-    name: 'Corporate Sponsorship',
+    name: '기업 후원',
     effect: 'sponsorship',
     percent: 31,
   },

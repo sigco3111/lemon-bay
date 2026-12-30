@@ -24,7 +24,7 @@ export const clockText = (ms) => {
 export function rushCard(state, id) {
   if (offer(state) !== id) return '';
   return `<button class="rush-card" data-do="rush" data-id="${id}">${alarm}
-    <span><b>Play Rush Hour</b><small>Win at least ${RUSH_FACTOR}× sales for ${RUSH_TIME / 60000} minutes</small></span>
+    <span><b>러시 아워 하기</b><small>${RUSH_FACTOR}배 이상 판매하면 ${RUSH_TIME / 60000}분 지속</small></span>
     <time data-rush-offer>${clockText(LAST_CALL - visitAge(state))}</time>${icon('arrow')}</button>`;
 }
 
@@ -84,22 +84,22 @@ export function rushPins(hud, panel, state) {
     if (!phase && !markers.size && (!rush || (!dirty && age >= LAST_CALL))) return false;
     const live = offer(state), shopId = rush?.shop, shop = sites[shopId];
     const arriving = age < OPEN;
-    const heading = arriving ? 'Visitors arriving' : live && 'Rush Hour';
+    const heading = arriving ? '손님 오는 중' : live && '러시 아워';
     let change = phase !== heading || id !== shopId || name !== shop?.name || lastSites !== sites;
     if (change) {
       phase = heading;
       id = shopId;
       name = shop?.name;
       lastSites = sites;
-      note.textContent = live ? phase + ' at ' + name + '. Tap the clock to play.'
-        : arriving ? phase + '. Follow the coach.' : '';
+      note.textContent = live ? name + ' · ' + phase + '. 시계를 눌러 시작하세요.'
+        : arriving ? phase + '. 코치를 따라가세요.' : '';
       if (phase) {
         if (!guide.firstChild) guide.innerHTML = `${alarm}<span><b></b><small></small></span>${icon('focus')}`;
         guide.querySelector('b').textContent = phase;
-        guide.querySelector('small').textContent = arriving ? 'Follow the coach' : name;
+        guide.querySelector('small').textContent = arriving ? '코치를 따라가세요' : name;
         guide.dataset.do = 'rush-locate';
         guide.dataset.id = arriving ? 'coach' : id;
-        guide.setAttribute('aria-label', arriving ? note.textContent : 'Find ' + name + ' · Rush Hour');
+        guide.setAttribute('aria-label', arriving ? note.textContent : name + ' 찾기 · 러시 아워');
         load().catch(() => {});
       }
     }
@@ -141,7 +141,7 @@ export function rushPins(hud, panel, state) {
         const award = boost && boost.factor + '×';
         badge.innerHTML = boost ? bolt + '<span></span>' : alarm;
         if (boost) badge.querySelector('span').textContent = award;
-        el.setAttribute('aria-label', boost ? site.name + ' · ' + award + ' sales' : 'Play Rush Hour at ' + site.name);
+        el.setAttribute('aria-label', boost ? site.name + ' · ' + award + ' 판매' : site.name + '에서 러시 아워');
         markers.set(key, { el, boost, timer: el.querySelector('time'), shift: 0 });
       }
     }

@@ -13,14 +13,14 @@ function shop(title, size, price, batch, cycle, loads, cost, hire, color) {
 // prettier-ignore
 export const catalog = {
   //                                size   price   batch   s  loads   cost    hire
-  press:   shop('Lemonade Stand',     3,      5,      1,   3,    5,      8,     36, 'citrus'),
-  news:    shop('Newspaper Stall',    3,     45,      9,   5,    5,     38,    135, 'sky'),
-  pizza:   shop('Pizza Shop',         4,    260,     64,   8,    5,    215,    680, 'spark'),
-  coffee:  shop('Coffee Shop',        4,   1500,    480,  12,    4,   1200,   3300, 'latte'),
-  market:  shop('Supermarket',        4,   9000,   3600,  18,    4,   7200,  18000, 'berry'),
-  factory: shop('Factory',            5,  56000,  28000,  26,    4,  43500,  98000, 'amber'),
-  tower:   shop('Corporate Tower',    5, 365000, 220000,  40,    3, 285000, 620000, 'royal'),
-  vault: { title: 'Town Hall', size: 4, plot: [-19, -19], color: 'royal' },
+  press:   shop('레몬에이드 가판대',     3,      5,      1,   3,    5,      8,     36, 'citrus'),
+  news:    shop('신문 가판대',    3,     45,      9,   5,    5,     38,    135, 'sky'),
+  pizza:   shop('피자 가게',         4,    260,     64,   8,    5,    215,    680, 'spark'),
+  coffee:  shop('커피숍',        4,   1500,    480,  12,    4,   1200,   3300, 'latte'),
+  market:  shop('슈퍼마켓',        4,   9000,   3600,  18,    4,   7200,  18000, 'berry'),
+  factory: shop('공장',            5,  56000,  28000,  26,    4,  43500,  98000, 'amber'),
+  tower:   shop('기업 타워',    5, 365000, 220000,  40,    3, 285000, 620000, 'royal'),
+  vault: { title: '마을 회관', size: 4, plot: [-19, -19], color: 'royal' },
 };
 export const ids = Object.keys(catalog);
 export const shops = ids.filter((kind) => kind !== 'vault');
@@ -485,11 +485,11 @@ export function snap(kind, x, z) {
 // an occupied plot from its own collision test during a move.
 export function obstruction(state, id, point, occupied) {
   const moving = state.sites[id], kind = moving?.kind ?? id;
-  if (!Object.hasOwn(catalog, kind) || !Array.isArray(point) || point.length !== 2) return 'Choose a plot';
+  if (!Object.hasOwn(catalog, kind) || !Array.isArray(point) || point.length !== 2) return '부지를 골라 주세요';
   const half = catalog[kind].size / 2;
   for (const v of point)
     if (!Number.isFinite(v) || !Number.isInteger(v - half) || Math.abs(v) + half > LIMIT)
-      return 'Outside the building area';
+      return '건설 구역 밖이에요';
   // A restore inserts each plot once. Reserve its tiles only after
   // checking the entire square, so an invalid entry cannot block others.
   if (occupied) {
@@ -497,7 +497,7 @@ export function obstruction(state, id, point, occupied) {
     const start = point[0] + LIMIT - half + (point[1] + LIMIT - half) * width;
     const end = start + side * width;
     for (let j = start; j < end; j += width)
-      for (let i = j; i < j + side; i++) if (occupied[i]) return 'Blocked';
+      for (let i = j; i < j + side; i++) if (occupied[i]) return '자리가 막혔어요';
     for (let j = start; j < end; j += width) occupied.fill(1, j, j + side);
     return '';
   }
@@ -505,7 +505,7 @@ export function obstruction(state, id, point, occupied) {
     if (site === moving) continue;
     const gap = half + catalog[site.kind].size / 2;
     if (Math.abs(point[0] - site.plot[0]) < gap && Math.abs(point[1] - site.plot[1]) < gap)
-      return 'Blocked by ' + site.name;
+      return site.name + ' 자리에 가려요';
   }
   return '';
 }

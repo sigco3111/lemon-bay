@@ -48,22 +48,22 @@ test('each paid category draws only eligible perks, independently at the adverti
   checkPerks(s, id, { legendary: 100, localSupply: true, industrialSupply: true });
   checkBatch(s, id, 360000n);
   checkPeriod(s, id, 18000);
-  match(panelMarkup(s, id), /Inactive/);
-  match(panelMarkup(s, id, null, 1, true), /Local Supply.*Industrial Supply/s);
+  match(panelMarkup(s, id), /비활성/);
+  match(panelMarkup(s, id, null, 1, true), /지역 공급.*산업 공급/s);
   deepEqual(reload(s), s);
 });
 
 test('ordinary pairs give nothing, one owner shares locally, and a recipient cannot relay it', () => {
   const [s, coffee, plain] = village(['coffee', 0, 0], ['pizza', -6, 0]);
   checkNames(s, coffee, []);
-  doesNotMatch(panelMarkup(s, coffee), /Lunch Rush|Industrial Supply/);
+  doesNotMatch(panelMarkup(s, coffee), /점심 러시|산업 공급/);
   const owner = build(s, 'pizza', [6, 0], 0.99, 0.1);
   checkNames(s, coffee, ['lunchRush']);
   checkNames(s, plain, []);
   checkPerks(s, coffee, {});
   checkPeriod(s, plain, 8000);
   checkPeriod(s, coffee, 9600);
-  match(panelMarkup(s, coffee), /From Pizza Shop 2/);
+  match(panelMarkup(s, coffee), /출처 피자 가게 2/);
   checkLost(s, owner, [coffee]);
   const second = build(s, 'pizza', [0, 6], 0.99, 0.1);
   checkLost(s, owner, []);
@@ -165,11 +165,11 @@ test('owned, shared and timed perks stack through Rush Hour expiration', () => {
   advance(s, until - 65000);
   match(
     panelMarkup(s, id),
-    /Perks.*Legendary.*Rush Hour.*data-rush-time>1:05.*Lunch Rush.*From Supermarket/s,
+    /특전.*전설.*러시 아워.*data-rush-time>1:05.*점심 러시.*슈퍼마켓에서/s,
   );
   const warning = panelMarkup(s, id, null, 1, true);
-  equal(warning.match(/Lunch Rush/g).length, 1);
-  match(warning, /Pizza Shop will lose/);
+  equal(warning.match(/점심 러시/g).length, 1);
+  match(warning, /피자 가게: /);
   advance(s, until);
   checkBatch(s, id, 12000n);
   doesNotMatch(panelMarkup(s, id), /data-rush-time/);
@@ -188,7 +188,7 @@ test('the nine perks preserve the paid draw order and give every Tower Sponsorsh
   equal(rolls, 2);
   checkPerks(s, tower, {});
   checkNames(s, tower, ['corporateSponsorship']);
-  match(panelMarkup(s, tower), /Corporate Sponsorship.*0\/6 types.*Missing Lemonade Stand.*Factory/s);
+  match(panelMarkup(s, tower), /기업 후원.*0\/6종.*부족: 레몬에이드 가판대.*공장/s);
   checkSponsorTypes(s, tower, 0);
   const other = act(s, 'build', 'tower', [5.5, 0.5], sample);
   equal(rolls, 4);
@@ -219,7 +219,7 @@ test('either Lunch Rush owner can boost a Factory and a Tower alone, without sta
     checkSpeed(s, a, 1);
     checkPeriod(s, tower, 32000);
     checkPeriod(s, factory, 20800);
-    match(panelMarkup(s, a), /Lunch Rush.*Boosts 2 shops.*Nearby only/s);
+    match(panelMarkup(s, a), /점심 러시.*2곳 강화.*근처에만 적용/s);
     demolish(s, a);
     checkSpeed(s, factory, 1.25);
     const plain = build(s, partner, [10, 2]);

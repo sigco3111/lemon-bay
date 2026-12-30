@@ -57,7 +57,7 @@ export function villageUI(company, sheet, actions) {
     '.plot-tip', '.instructions', '#placement b', '.identity',
   ].map(get);
   const [map, confirm, cancel] = ['map', 'confirm', 'cancel'].map(id => get(control(id)));
-  label(cancel, 'Cancel placement');
+  label(cancel, '배치 취소');
   const bubbles = new Map();
   let page = null,
     vaultScroll,
@@ -79,7 +79,7 @@ export function villageUI(company, sheet, actions) {
     write(toast, summary ? 'move-summary' : '', 'className');
     if (!summary) {
       toast.textContent = message;
-      if (reverse) appendText(toast, 'Undo', 'button').dataset.do = 'undo';
+      if (reverse) appendText(toast, '되돌리기', 'button').dataset.do = 'undo';
     }
     toast.hidden = false;
     toast.animate({ opacity: [0, 1], transform: ['translate(-50%, 5px)', 'translate(-50%, 0)'] }, 170);
@@ -87,7 +87,7 @@ export function villageUI(company, sheet, actions) {
   }
   function moveNotice(siteId, link, reverse) {
     const site = state.sites[siteId];
-    const title = reverse ? 'Moved ' + site.name : site.name + ' is open!';
+    const title = reverse ? site.name + ' 이동함' : site.name + ' 개업!';
     if (!link || (!link.siteDeltas.size && !link.changes.length)) return notify(title, reverse, 5500);
     notify(title, reverse, 5500, true);
     const { newBuild: built, construction } = link;
@@ -103,19 +103,19 @@ export function villageUI(company, sheet, actions) {
       const sponsored = recipe.effect === 'sponsorship';
       for (const ids of [gained, lost]) {
         if (!ids.length) continue;
-        const verb = ids === gained ? (sponsored ? 'Stronger' : 'Gained') : (sponsored ? 'Weaker' : 'Lost');
-        const reason = verb + ' ' + recipe.name;
+        const verb = ids === gained ? (sponsored ? '강화' : '획득') : (sponsored ? '약화' : '상실');
+        const reason = recipe.name + ' ' + verb;
         reasons.add(reason);
         for (const id of ids) (effects.get(id) ?? add(id)).perks.push(reason);
       }
     }
     const legendary = built && site.perks.legendary;
-    const prize = legendary && 'Legendary ' + legendary + '×';
+    const prize = legendary && '전설 ' + legendary + '×';
     const extras = built && effects.get(site.kind)?.perks;
     if (extras) {
-      if (link.luck) extras.push('Lucky Lemon');
+      if (link.luck) extras.push('행운의 레몬');
       if (prize) extras.unshift(prize);
-      if (construction && !extras.some(name => name.includes('Industrial Supply'))) extras.push('Industrial Supply');
+      if (construction && !extras.some(name => name.includes('산업 공급'))) extras.push('산업 공급');
     }
     const ordered = [...effects.values()].sort((a, b) => a.size === b.size ? 0 : a.size > b.size ? -1 : 1);
     let cheaper = false, pricier = false;
@@ -124,22 +124,22 @@ export function villageUI(company, sheet, actions) {
       const old = link.before.get(id), next = link.after.get(id);
       let lines = '';
       if (!old) {
-        if (construction) lines += `<small>Build cost <b>${priceChange(link.baseOffer.price, link.offer.price)}</b></small>`;
+        if (construction) lines += `<small>건설 비용 <b>${priceChange(link.baseOffer.price, link.offer.price)}</b></small>`;
         if (next.speed === 1 && !next.sale && !next.sponsorTypes) {
           const stats = saleStats(state, siteId);
-          lines += `<small>Sales <b>${compactCash(stats.batch)} every ${stats.period / 1000}s</b></small>`;
+          lines += `<small>판매 <b>${compactCash(stats.batch)} · ${stats.period / 1000}초마다</b></small>`;
         }
       }
       const start = lines.length;
       impactFacts(target, old, next, (title, from, to, tone) => {
-        if (title === 'Next upgrade') {
+        if (title === '다음 업그레이드') {
           cheaper ||= tone === 'gain';
           pricier ||= tone === 'loss';
         }
-        const text = from === to ? from + ' (unchanged)' : from + ' → ' + to;
+        const text = from === to ? from + ' (변동 없음)' : from + ' → ' + to;
         lines += `<small>${title} <b class="${tone}">${text}</b></small>`;
       });
-      if (lines.length > start && tillFull(target)) lines += '<small>Till full. Collect to resume sales.</small>';
+      if (lines.length > start && tillFull(target)) lines += '<small>계산대가 가득 찼어요. 수금하면 판매가 다시 시작돼요.</small>';
       return `<li><div><span>${escape(target.name)}</span>
         ${delta ? `<b class="${tone(delta)}">${signedRate(delta)}</b>` : ''}</div>
         ${perks.length ? `<small class="move-perks">${htmlList(perks, perk => `<span>${perk}</span>`)}</small>` : ''}
@@ -147,24 +147,24 @@ export function villageUI(company, sheet, actions) {
     });
     const { rateDelta } = income;
     const change = rateDelta ? signedRate(rateDelta) : '';
-    const reason = reasons.size === 1 ? [...reasons][0] : `${effects.size} shop${effects.size === 1 ? '' : 's'} affected`;
+    const reason = reasons.size === 1 ? [...reasons][0] : `${effects.size}개 가게 영향`;
     const summary = prize || percentChange(income) || change ||
-      (cheaper && pricier ? 'Upgrade costs changed' : cheaper ? 'Lower upgrade cost' : pricier ? 'Higher upgrade cost' : reason);
+      (cheaper && pricier ? '업그레이드 비용 변동' : cheaper ? '업그레이드 비용 인하' : pricier ? '업그레이드 비용 인상' : reason);
     const direction = rateDelta || Number(cheaper) - Number(pricier);
     toast.innerHTML = `<div class="move-actions">
       <div class="move-caption">${reverse ? `<strong>${escape(title)}</strong>` : ''}
-      <b class="${tone(direction)}">${reverse && change ? 'Village income ' : ''}${escape(summary)}</b></div>
-      <button data-do="move-details" aria-expanded="false" aria-controls="move-effects">Show more</button>
-      ${reverse ? '<button data-do="undo">Undo</button>' : '<button data-do="dismiss-notice" aria-label="Dismiss">×</button>'}</div>
-      <div id="move-effects" hidden>${change ? `<div>Village <b>${change}</b></div>` : ''}<ul>${rows}</ul></div>`;
+      <b class="${tone(direction)}">${reverse && change ? '마을 수익 ' : ''}${escape(summary)}</b></div>
+      <button data-do="move-details" aria-expanded="false" aria-controls="move-effects">자세히</button>
+      ${reverse ? '<button data-do="undo">되돌리기</button>' : '<button data-do="dismiss-notice" aria-label="닫기">×</button>'}</div>
+      <div id="move-effects" hidden>${change ? `<div>마을 <b>${change}</b></div>` : ''}<ul>${rows}</ul></div>`;
   }
   function buildNotice(id, link) {
     const { perks, name } = state.sites[id];
     if (link && (perks.legendary || link.luck || link.construction || link.changes.length))
       return moveNotice(id, link);
-    if (!Object.keys(perks).length) return notify(`${name} is open!`);
+    if (!Object.keys(perks).length) return notify(`${name} 개업!`);
     const sale = cash(saleStats(state, id).batch);
-    notify(`${name} · ${sale} per sale`, null, 5500);
+    notify(`${name} · 판매당 ${sale}`, null, 5500);
     toast.className = 'discovery';
     const combo = perkNames(state, id, true);
     if (combo) appendText(toast, combo);
@@ -307,15 +307,15 @@ export function villageUI(company, sheet, actions) {
       arcade = await rush.load();
     } catch {
       opening = null;
-      return notify('Couldn’t load the game. Tap the clock to try again.');
+      return notify('게임을 불러오지 못했어요. 시계를 눌러 다시 시도해 주세요.');
     }
     if (opening !== token || placing) return;
     opening = null;
     company.tick();
-    if (rushOffer(state) !== id) return notify('The visitors have moved on');
+    if (rushOffer(state) !== id) return notify('손님들이 다른 곳으로 갔어요');
     const ok = company.purchase('rush', id);
     if (ok === null) return otherWindow();
-    if (!ok) return notify('That rush has ended');
+    if (!ok) return notify('러시가 끝났어요');
     close();
     actions.stop();
     round = arcade.play(panel, state.sites[id], Date.now(), (score) => {
@@ -346,7 +346,7 @@ export function villageUI(company, sheet, actions) {
       if (until) write(field('[data-rush-time]'), clockText(until - state.time));
       const full = tillFull(site);
       fill(full ? 1 : site.elapsed / cyclePeriod(site));
-      write(fields.seconds, full ? 'Full' : (Math.ceil(timeToSale(state, page) / 100) / 10).toFixed(1) + 's');
+      write(fields.seconds, full ? '가득 참' : (Math.ceil(timeToSale(state, page) / 100) / 10).toFixed(1) + 's');
     }
     if (!force && !numbersDue) return;
     numbersDue = false;
@@ -357,11 +357,11 @@ export function villageUI(company, sheet, actions) {
     const parts = moneyParts(coins), capacity = vaultInfo(state).capacity;
     const balance = fullCash(parts);
     const full = coins >= capacity;
-    const suffix = full ? ' · Full' : '';
+    const suffix = full ? ' · 가득 참' : '';
     if (write(unit, parts.name)) unit.hidden = !parts.name;
     write(money, parts.value);
-    if (write(limit, 'Vault ' + state.sites.vault.level + suffix)) wallet.classList.toggle('full', full);
-    label(wallet, 'Open vault · ' + balance + suffix);
+    if (write(limit, '금고 ' + state.sites.vault.level + suffix)) wallet.classList.toggle('full', full);
+    label(wallet, '금고 열기 · ' + balance + suffix);
     if (parts.index > best) {
       best = parts.index;
       if (!reducedMotion()) {
@@ -382,7 +382,7 @@ export function villageUI(company, sheet, actions) {
     for (const [el, price] of prices) {
       if (price <= previous && price <= coins) continue;
       const short = price - coins;
-      const need = short > 0 ? `Need ${cash(short)} more` : null;
+      const need = short > 0 ? `${cash(short)} 더 필요해요` : null;
       if (label(el, need, 'aria-description')) el.classList.toggle('short', !!need);
     }
     if (holdings) {
@@ -390,12 +390,12 @@ export function villageUI(company, sheet, actions) {
       const room = capacity - coins;
       const auto = total.bankedRate;
       fill(Number(10000n * coins / capacity) / 10000);
-      let status = 'No automatic deposits';
-      if (full) status = 'Full · Crew deposits paused';
+      let status = '자동 입금 없음';
+      if (full) status = '가득 참 · 직원 입금 중지';
       else if (auto) {
         const minutes = (typeof auto === 'bigint' ? Number(room / auto) : Number(room) / auto) / 60;
-        status = 'Full in ' + (minutes < 1 ? '<1 min' : minutes < 120 ? Math.ceil(minutes) + ' min' :
-          minutes < 2880 ? Math.ceil(minutes / 60) + ' hr' : minutes < 1440000 ? Math.ceil(minutes / 1440) + ' days' : '1,000+ days');
+        status = '가득까지 ' + (minutes < 1 ? '1분 미만' : minutes < 120 ? Math.ceil(minutes) + '분' :
+          minutes < 2880 ? Math.ceil(minutes / 60) + '시간' : minutes < 1440000 ? Math.ceil(minutes / 1440) + '일' : '1,000일+');
       }
       write(field('#full-in'), status);
       if (!refresh) return;
@@ -404,19 +404,19 @@ export function villageUI(company, sheet, actions) {
       for (const el of holdings) {
         const { till, auto } = state.sites[el.shop ??= el.dataset.ready];
         if (write(el, !!till, 'ready')) el.classList.toggle('ready', !!till);
-        if (write(el, auto ? null : till, 'held')) write(el, auto ? 'Auto' : compactCash(till));
+        if (write(el, auto ? null : till, 'held')) write(el, auto ? '자동' : compactCash(till));
       }
     } else if (site && !site.auto) {
       const take = field(control('collect'));
       write(field('#held'), compactCash(site.till));
-      write(take, full ? 'Vault full' : 'Collect');
-      label(take, site.till ? 'Collect ' + cash(site.till) : 'Collect');
+      write(take, full ? '금고 가득' : '수금');
+      label(take, site.till ? '수금 ' + cash(site.till) : '수금');
       take.disabled = !site.till || full;
     }
   }
   function checkSave() {
     if (company.canSave()) return;
-    const message = 'Progress is temporary in this browser';
+    const message = '이 브라우저에서는 진행 상황이 임시로 저장돼요';
     if (toast.hidden || !toast.className) return notify(message);
     appendText(toast, message);
   }
@@ -426,12 +426,12 @@ export function villageUI(company, sheet, actions) {
     if (result === null) return otherWindow();
     if (!result) {
       if (action === 'collect') return;
-      return notify('That action is unavailable');
+      return notify('지금은 할 수 없어요');
     }
     if (action === 'demolish') {
       close();
       actions.removed(id);
-      notify(`${site.name} demolished`);
+      notify(`${site.name} 철거됨`);
     } else if (action === 'collect') {
       if (!undo) hideToast();
       const b = bubbles.get(id);
@@ -456,7 +456,7 @@ export function villageUI(company, sheet, actions) {
     lastView = undefined;
     numbersDue = true;
     best = moneyParts(state.coins).index;
-    notify(reason === 'switched' ? 'Village loaded' : 'Village updated in another tab');
+    notify(reason === 'switched' ? '마을을 불러왔어요' : '다른 탭에서 마을이 바뀌었어요');
   }
   company.onUpdate(otherWindow);
   company.onError?.(checkSave);
@@ -510,7 +510,7 @@ export function villageUI(company, sheet, actions) {
       const details = toast.querySelector('#move-effects');
       details.hidden = !details.hidden;
       button.setAttribute('aria-expanded', String(!details.hidden));
-      write(button, details.hidden ? 'Show more' : 'Show less');
+      write(button, details.hidden ? '자세히' : '접기');
       clearTimeout(noticeTimer);
       if (details.hidden) noticeTimer = setTimeout(hideToast, 4500);
     },
@@ -533,7 +533,7 @@ export function villageUI(company, sheet, actions) {
     const { do: cmd, id, n, price } = button.dataset;
     if (price) {
       const short = BigInt(price) - state.coins;
-      if (short > 0) return notify(`You need ${cash(short)} more`);
+      if (short > 0) return notify(`${cash(short)} 더 필요해요`);
     }
     if (purchases.includes(cmd)) return change(cmd, id, cmd === 'invest' ? count : null, button);
     if (commands[cmd]) return commands[cmd](id, n, button);
@@ -587,7 +587,7 @@ export function villageUI(company, sheet, actions) {
       tag.lines = facts.length + (value ? 1 : 0);
       tag.half = Math.max(width, 1) * 3.75 + (lucky ? 17 : 8);
       tag.textContent = value;
-      if (lucky) tag.insertAdjacentHTML('beforeend', '<i role="img" aria-label="Lucky Lemon">' + icon('sparkle') + '</i>');
+      if (lucky) tag.insertAdjacentHTML('beforeend', '<i role="img" aria-label="행운의 레몬">' + icon('sparkle') + '</i>');
       for (const { tone, text } of facts) appendText(tag, text, 'small').className = tone;
     }
   }
@@ -617,9 +617,9 @@ export function villageUI(company, sheet, actions) {
       if (showGuide) {
         const site = state.sites[preview.id], spec = catalog[preview.kind];
         write(placementName, site?.name ?? spec.title);
-        write(hint, `${spec.size} × ${spec.size} tiles`);
+        write(hint, `${spec.size} × ${spec.size} 칸`);
         if (site) {
-          confirm.innerHTML = `${icon('check')} Place`;
+          confirm.innerHTML = `${icon('check')} 배치`;
           delete confirm.dataset.price;
         }
       }
@@ -629,7 +629,7 @@ export function villageUI(company, sheet, actions) {
     if (!state.sites[preview.id]) {
       const { price } = combo?.offer ?? placementQuote(state, kind);
       if (write(confirm.dataset, String(price), 'price'))
-        write(confirm, price ? 'Build ' + compactCash(price) : 'Place free');
+        write(confirm, price ? compactCash(price) + ' 건설' : '무료 배치');
     }
     show(tip, issue);
     show(instructions, issue);
@@ -746,7 +746,7 @@ export function villageUI(company, sheet, actions) {
     if (zoomedOut !== overview) {
       zoomedOut = overview;
       map.dataset.do = zoomedOut ? 'town' : 'map';
-      label(map, zoomedOut ? 'Center on village (H)' : 'Map overview (1)');
+      label(map, zoomedOut ? '마을 중앙으로 (H)' : '지도 보기 (1)');
     }
     if (hidden && !placing) view = null;
     const stationary = view === lastView;

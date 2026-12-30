@@ -2,7 +2,7 @@
 #villages .board{--width:640px}
 #villages .pages{padding-top:16px}
 #villages .key{min-height:38px;font-size:16px;padding:7px 12px 10px}
-#villages .key.text{color:#6d4832;font:800 14px/1 Nunito,sans-serif;text-decoration:underline;background:none;border:0;box-shadow:none;margin-left:auto}
+#villages .key.text{color:#6d4832;font:800 14px/1 'Noto Sans KR',Nunito,sans-serif;text-decoration:underline;background:none;border:0;box-shadow:none;margin-left:auto}
 #villages .key.text:before{display:none}
 .file-actions,.file-title,.old-file{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
 .file-title,.old-file{justify-content:space-between}
@@ -63,7 +63,7 @@
 }
 .stage-replay{border-radius:6px;background:#ffe3a1;border:1px solid #c98b39;padding:4px 8px;color:#5e3725}
 .film-detail{color:#ffdf9f;margin-top:3px;font-size:14px}
-#time-lapse .film-marker{pointer-events:none;top:0;left:0;padding:3px 9px;width:auto;white-space:nowrap;background:#ffdd70;color:#352221;font:bold 14px/1.2 Nunito,sans-serif}
+#time-lapse .film-marker{pointer-events:none;top:0;left:0;padding:3px 9px;width:auto;white-space:nowrap;background:#ffdd70;color:#352221;font:bold 14px/1.2 'Noto Sans KR',Nunito,sans-serif}
 #time-lapse .film-marker.retired{background:#ff9970}
 .film-marker:after{content:"";position:absolute;top:100%;left:calc(50% - 5px);border:6px solid transparent;border-top-color:#211a1e}
 @media(max-height:460px){

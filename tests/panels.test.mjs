@@ -46,8 +46,8 @@ test('the shop lines up every business with a sale, interval, capacity and price
     ok(row.includes(`data-do="build" data-id="${kind}"`));
     ok(row.includes('class="earnings"') && row.includes('class="capacity"'));
   }
-  match(rows[0], /Build free/);
-  has(rows[1], /Newspaper Stall.*?\$9.*?5s.*?Capacity.*?\$45/s, /data-price="45"/);
+  match(rows[0], /무료 건설/);
+  has(rows[1], /신문 가판대.*?\$9.*?5초.*?수용량.*?\$45/s, /data-price="45"/);
   doesNotMatch(rows[1], /holds/i);
 });
 
@@ -62,15 +62,15 @@ standTest('the large shop tile follows the highest affordable repeat price', ({ 
   state.coins = 45n;
   ok(act(state, 'build', 'news', [8.5, 8.5]));
   state.coins = 45n;
-  match(render('shop').split('</article>')[0], /featured">[\s\S]*?<h3>Lemonade Stand<\/h3>/);
+  match(render('shop').split('</article>')[0], /featured">[\s\S]*?<h3>레몬에이드 가판대<\/h3>/);
 });
 
 standTest('building tools have accessible names and demolition needs a separate confirmation', ({ state, id, render }) => {
   const panel = render();
   for (const [cmd, name] of [
-    ['locate', 'Find on map'],
-    ['move', 'Move building'],
-    ['remove', 'Demolish building'],
+    ['locate', '지도에서 찾기'],
+    ['move', '건물 이동'],
+    ['remove', '건물 철거'],
   ]) {
     const tool = panel.match(new RegExp(`<button[^>]*data-do="${cmd}"[^>]*>.*?</button>`, 's'))?.[0];
     ok(tool?.includes(`aria-label="${name}"`));
@@ -80,9 +80,9 @@ standTest('building tools have accessible names and demolition needs a separate 
   hire(state, id);
   toggle(state, id);
   has(render(id, null, 1, true),
-    /its employee and any uncollected cash/, /data-do="keep"/, /data-do="demolish"/);
+    /직원와 아직 수금하지 않은 돈/, /data-do="keep"/, /data-do="demolish"/);
   const vault = render('vault');
-  match(vault, /Ready to collect/);
+  match(vault, /수금 대기/);
   doesNotMatch(vault, /data-do="(remove|demolish)"/);
   state.sites.vault.level = 8192;
   const price = render('vault').match(/data-price="([^"]+)"/)[1];
@@ -90,22 +90,22 @@ standTest('building tools have accessible names and demolition needs a separate 
 });
 
 standTest('manual collection and hiring respond to the actual employee and pause state', ({ state, id, render }) => {
-  has(render(), /Ready.*?\$5.*?data-do="collect"/s, /data-do="hire"/);
+  has(render(), /대기.*?\$5.*?data-do="collect"/s, /data-do="hire"/);
   doesNotMatch(render('crew'), /data-do="visit-employee"/);
   hire(state, id);
   const hired = render();
   doesNotMatch(hired, /data-do="(collect|hire)"|class="capacity"/);
-  match(hired, /Auto-collecting.*?Pause/s);
+  match(hired, /자동 수금.*?중지/s);
   match(render('crew'), /data-do="visit-employee"/);
   toggle(state, id);
-  has(render(), /data-do="collect"/, /Paused.*?Resume/s);
+  has(render(), /data-do="collect"/, /일시정지.*?재개/s);
 });
 
 standTest('upgrade preview shows the remaining levels when a five-level purchase would exceed the cap', ({ state, id, site, render }) => {
   state.sites.vault.level = 8;
   site.level = EARLY_LIMIT - 2;
   const two = render(id, null, 5);
-  ok(two.includes(`Level ${EARLY_LIMIT}`));
+  ok(two.includes(`레벨 ${EARLY_LIMIT}`));
   match(two, /aria-pressed="true">\+2</);
   doesNotMatch(two, />\+5</);
   site.level++;
@@ -113,7 +113,7 @@ standTest('upgrade preview shows the remaining levels when a five-level purchase
   site.level++;
   const top = render();
   doesNotMatch(top, /data-do="invest"/);
-  match(top, /Upgrade the Vault/);
+  match(top, /금고를 업그레이드/);
 });
 
 standTest('menus keep saved shop names as text and omit editing and cash-register jargon', ({ state, id, site }) => {
@@ -132,8 +132,8 @@ standTest('Industrial Supply lets the player enter placement with just the disco
   ok(state.sites[supplier].perks.industrialSupply);
   state.coins = 234n;
   const card = render('shop').split('</article>')[0];
-  doesNotMatch(card, /near Industrial Supply|shop-discount|From /);
-  has(card, /Build <span class="cost" aria-label="\$260"/, /data-id="pizza"[^>]*data-price="234"/);
+  doesNotMatch(card, /근처 산업 공급|shop-discount|출처 /);
+  has(card, /class="cost" aria-label="\$260"/, /data-id="pizza"[^>]*data-price="234"/);
   equal(act(state, 'build', 'pizza', [-12, -12]), false);
   ok(act(state, 'build', 'pizza', [12, 8]));
   equal(state.coins, 0n);

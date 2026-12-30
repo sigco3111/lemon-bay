@@ -74,12 +74,12 @@ test('each trade earns its first sale on the correct millisecond, with unchanged
 test('map labels distinguish speed, payouts, discounts and build prices', () => {
   const district = perkDistrict();
   for (const [id, plot, target, ...expected] of [
-    ['press', [-5.5, -6.5], 'press', 'Build $10 → $9'],
-    ['news-7', [-15.5, -13.5], 'news-7', 'Upgrade discount 25% → 15%'],
+    ['press', [-5.5, -6.5], 'press', '$10 → $9 건설'],
+    ['news-7', [-15.5, -13.5], 'news-7', '업그레이드 할인 25% → 15%'],
     ['press-2', [-5.5, -7.5], 'press-1', '2s → 3s'],
     ['coffee-5', [-6, -7], 'pizza-4', '6.4s → 8s'],
-    ['market-9', [-6, -7], 'factory-8', 'Per sale $33,600 → $28,000', 'Upgrade discount 10% → 0%'],
-    ['news-7', [-2.5, -13.5], 'tower-6', 'Per sale $288,200 → $220,000', 'Upgrade discount 15% → 0%'],
+    ['market-9', [-6, -7], 'factory-8', '판매당 $33,600 → $28,000', '업그레이드 할인 10% → 0%'],
+    ['news-7', [-2.5, -13.5], 'tower-6', '판매당 $288,200 → $220,000', '업그레이드 할인 15% → 0%'],
   ]) {
     const combo = comboPreview(district, id, plot, { rollSeed: 'combos' });
     const labels = placementLabels(district, { id, combo }).get(target);
@@ -186,15 +186,15 @@ test('boosted offline earnings equal many short ticks, full shops stop, and part
 
 test('saved names stay escaped, and the actual and next-level sale intervals reflect combo perk', () => {
   const [s, id] = arrange(['coffee', 0, 0]);
-  match(panelMarkup(s, id), /Pizza Shop within 5 tiles/);
+  match(panelMarkup(s, id), /5칸 안에 피자 가게 필요/);
   const pizza = build(s, 'pizza', 4, 0);
   s.sites[pizza].name = 'A & <B>';
   const html = panelMarkup(s, id, null, 5);
-  match(html, /Lunch Rush.*With A &amp; &lt;B&gt;/s);
+  match(html, /점심 러시.*함께 A &amp; &lt;B&gt;/s);
   match(html, /12s → 9.6s/);
-  match(html, /Level 6.*8.64s/s);
-  match(panelMarkup(s, id, null, 1, true), /lose the \+25% speed bonus/);
-  match(panelMarkup(s, 'vault'), /Lunch Rush \+25%/);
+  match(html, /레벨 6.*8.64초/s);
+  match(panelMarkup(s, id, null, 1, true), /속도 \+25% 보너스 사라짐/);
+  match(panelMarkup(s, 'vault'), /점심 러시 \+25%/);
 
   const district = perkDistrict();
   equal(combos(district).size, 9);
@@ -255,8 +255,8 @@ test('one building can earn two benefits and lose either without losing the othe
     const groups = comboFor(s, id).groups;
     deepEqual(groups.filter(g => g.active).map(g => g.recipe.name), names, id);
   }
-  const supply = ['Local Supply', 'Industrial Supply'];
-  checkActive(coffee, ['Lunch Rush', 'Industrial Supply']);
+  const supply = ['지역 공급', '산업 공급'];
+  checkActive(coffee, ['점심 러시', '산업 공급']);
   checkActive(market, supply);
   checkPeriod(s, coffee, 9600);
   checkBatch(s, market, 4320n);
@@ -265,17 +265,17 @@ test('one building can earn two benefits and lose either without losing the othe
   const preview = comboPreview(s, coffee, [-12, 0]);
   sameMembers(preview.lost, [coffee]);
   equal(preview.changes.length, 1);
-  equal(preview.changes[0].recipe.name, 'Industrial Supply');
+  equal(preview.changes[0].recipe.name, '산업 공급');
   checkFields(preview, { speed: 1.25, upgrade: 0 });
   place(s, coffee, [-12, 0]);
-  checkActive(coffee, ['Lunch Rush']);
+  checkActive(coffee, ['점심 러시']);
   checkActive(market, supply);
   checkCost(s, market, 6480n);
   place(s, coffee, [0, 0]);
   const warning = panelMarkup(s, coffee, null, 1, true);
-  match(warning, /Lunch Rush.*Pizza Shop/s);
-  doesNotMatch(warning, /Industrial Supply/);
-  match(warning, /data-do="move" data-id="coffee-2".*Move instead/s);
+  match(warning, /점심 러시.*피자 가게/s);
+  doesNotMatch(warning, /산업 공급/);
+  match(warning, /data-do="move" data-id="coffee-2".*대신 옮기기/s);
   doesNotMatch(warning, /Local Supply/);
   demolish(s, coffee);
   checkActive(pizza, []);
@@ -342,7 +342,7 @@ test('Lucky Lemon belongs to one stand and only affects a new paid shop inside f
   checkLegendary(s, normal, undefined);
   place(s, first, [14.5, 10.5]);
   checkOdds(s, [0, -5, 0.04], [15, 5, 0.06]);
-  match(panelMarkup(s, first, null, 1, true), /Lucky Lemon.*lose their extra chance of becoming Legendary/s);
+  match(panelMarkup(s, first, null, 1, true), /행운의 레몬.*전설이 될 추가 확률을 잃어요/s);
   doesNotMatch(panelMarkup(s, other, null, 1, true), /Lucky Lemon/);
   const saved = reload(s);
   deepEqual(saved, s);
@@ -403,7 +403,7 @@ test('inspection shows the right effect, target and live before-and-after values
     const combo = comboFor(state, id);
     return inspectionMarkup(state, { id, combo, group: combo.groups[index] });
   };
-  match(inspect('press-1', 0), /New buildings placed nearby are more likely to be Legendary/);
+  match(inspect('press-1', 0), /근처에 새로 짓는 건물이 전설이 될 확률이 높아져요/);
   doesNotMatch(inspect('press-1', 0), /%/);
   match(inspect('press-1', 1), /3s → 2s/);
   match(inspect('market-9', 0), /\$3,600 → \$4,320/);
@@ -446,7 +446,7 @@ test('inspection marks only the selected perk and partners while drags show remo
   const sponsorship = perkGroup(district, tower, 'corporateSponsorship');
   pinsInDistrict.update({ id: tower, inspect: true, group: sponsorship });
   match(pins.get(tower).innerHTML, /perk-sponsorship/);
-  match(pins.get(remote)['aria-label'], /Corporate Sponsorship 1\.31×/);
+  match(pins.get(remote)['aria-label'], /기업 후원 판매당 1\.31×/);
   const inside = [9.5, 0.5];
   ok(comboPreview(district, factory, inside).siteDeltas.get(remote) > 0);
   place(district, factory, inside);
@@ -472,7 +472,7 @@ test('moving the Factory into the 14×14 district completes both Towers and rais
   const base = totals(s).rate;
   const old = combos(s);
   equal(old.get(tower).sponsorTypes, 5);
-  match(panelMarkup(s, tower), /5\/6 types · Missing Factory/);
+  match(panelMarkup(s, tower), /5\/6종 · 부족: 공장/);
   equal(old.get(factory).sponsorTypes, 0);
   const plot = [-4.5, 4.5];
   const move = comboPreview(s, factory, plot);
@@ -489,10 +489,10 @@ test('moving the Factory into the 14×14 district completes both Towers and rais
   for (const link of combos(s).values()) equal(link.sponsorTypes, 6);
   checkBatch(s, tower, 1111861n);
   checkBatch(s, factory, 141510n);
-  match(panelMarkup(s, factory, null, 1, true), /Corporate Sponsorship.*5\.05× → 3\.86×/s);
+  match(panelMarkup(s, factory, null, 1, true), /기업 후원.*5\.05× → 3\.86×/s);
   const link = comboFor(s, tower);
   const group = link.groups.find((g) => g.recipe.effect === 'sponsorship');
-  match(inspectionMarkup(s, { id: tower, group, combo: link }), /6\/6 types.*1\.31×.*strongest Tower/s);
+  match(inspectionMarkup(s, { id: tower, group, combo: link }), /6\/6종.*1\.31배.*가장 강한 타워/s);
   const reverse = comboPreview(s, factory, [15.5, 4.5]);
   equal(reverse.rateDelta, -move.rateDelta);
   deepEqual(reverse.lost, ids);
@@ -519,12 +519,12 @@ test('a shop takes only its best nearby Tower offer and falls back cleanly when 
   checkSponsorTypes(s, right, 2);
   sameMembers(comboPreview(s, a).lost, [left, middle, third]);
   s.sites[a].name = 'A & <B>';
-  match(panelMarkup(s, middle), /From A &amp; &lt;B&gt; · 3\/6 types/);
+  match(panelMarkup(s, middle), /A &amp; &lt;B&gt;에서 · 3\/6종/);
   demolish(s, a);
   checkBatch(s, middle, 110n);
   checkSponsorTypes(s, left, 0);
   checkSponsorTypes(s, third, 0);
-  match(panelMarkup(s, middle), /From Corporate Tower 2 · 2\/6 types/);
+  match(panelMarkup(s, middle), /기업 타워 2에서 · 2\/6종/);
 });
 
 test('Sponsorship stacks with Local Supply before rounding, leaves till capacity unchanged and banks full staffed sales', () => {
@@ -539,7 +539,7 @@ test('Sponsorship stacks with Local Supply before rounding, leaves till capacity
   checkFields(sale, { batch: 169811n, capacity: 112000n, period: 20800 });
   match(
     panelMarkup(s, market),
-    /Local Supply.*\$18,194 → \$21,833.*Corporate Sponsorship.*\$4,320 → \$21,833/s,
+    /지역 공급.*\$18,194 → \$21,833.*기업 후원.*\$4,320 → \$21,833/s,
   );
   hire(s, factory);
   const start = s.coins;
