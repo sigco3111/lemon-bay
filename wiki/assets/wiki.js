@@ -5,99 +5,99 @@
   const goto=(slug,id='')=>root+(slug==='index'?'':'articles/')+slug+'.html'+(id?'#'+id:'');
   // Articles carry their own content and fallback links. Share the controls across pages.
   $('#mast').innerHTML=`<div class="topbar">
-      <button class="button nav-toggle" aria-expanded="false" aria-label="Browse articles" aria-controls="browse"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
-      <a href="${root}index.html" class="brand"><img class="art " src="${root}../art/crest.svg?v=3" width="40" height="40" alt=""><span>Lemon Bay <b>Wiki</b></span></a>
+      <button class="button nav-toggle" aria-expanded="false" aria-label="문서 둘러보기" aria-controls="browse"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+      <a href="${root}index.html" class="brand"><img class="art " src="${root}../art/crest.svg?v=3" width="40" height="40" alt=""><span>레몬 베이 <b>위키</b></span></a>
       <form id="search" role="search" autocomplete="off" action="${root}articles/all-pages.html">
-        <div class="search-box"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg><input type="search" id="query" name="q" spellcheck="false" aria-label="Search the wiki" placeholder="Search the wiki" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="matches" maxlength="120"><kbd>/</kbd>
+        <div class="search-box"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg><input type="search" id="query" name="q" spellcheck="false" aria-label="위키 검색" placeholder="위키 검색" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="matches" maxlength="120"><kbd>/</kbd>
         <button type="button" aria-label="Close search" class="search-close"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
         <div id="search-panel" hidden><div class="search-heading" role="status"></div><div id="matches" role="listbox" aria-label="Search results"></div></div>
       </form>
       <div class="top-tools">
-        <a href="${root}articles/all-pages.html" class="all-link"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h10a1 1 0 0 1 1 1v15H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm11 3h4v12a1 1 0 0 1-1 1h-3M8 9h4m-4 4h4m-4 4h3"/></svg><span>All Pages</span></a>
-        <button class="button mobile-find" aria-label="Search the wiki" aria-controls="search"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg></button>
+        <a href="${root}articles/all-pages.html" class="all-link"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h10a1 1 0 0 1 1 1v15H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm11 3h4v12a1 1 0 0 1-1 1h-3M8 9h4m-4 4h4m-4 4h3"/></svg><span>전체 문서</span></a>
+        <button class="button mobile-find" aria-label="위키 검색" aria-controls="search"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg></button>
         <button class="button theme" aria-label="Switch to night mode" title="Switch to night mode"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 14a9 9 0 0 1-11-11A9 9 0 1 0 20.6 14Z"/></svg><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M16.8 12a4.8 4.8 0 1 1-9.6 0 4.8 4.8 0 1 1 9.6 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
       </div>
     </div>
     <div class="reading-line"></div>`;
-  $('#browse').innerHTML=`<div class="browse-head"><span>Wiki contents</span><button type="button" class="button" aria-label="Close navigation" data-close-nav><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
- <nav aria-label="Topics"><div class="nav-page"><a href="${root}index.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8m-17-2v11h5v-7h4v7h5V9"/></svg><span>Home</span></a></div>
-    <div class="branch"><a href="${root}articles/game.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6h12q2 0 3 4l1 7q0 5-5 0l-2-2H9l-2 2q-5 5-5 0l1-7q1-4 3-4ZM6 11h4M8 9v4m8-1h.2m2-2h.2"/></svg><span>The Game</span></a><details class="category"><summary aria-label="Articles in The Game"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
-      <li><div class="nav-page"><a href="${root}articles/getting-started.html"><span>Gameplay</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/controls.html"><span>Controls</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/icons.html"><span>Icons and Buttons</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/glade.html"><span>Glade</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/villagers.html"><span>Villagers</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/saves.html"><span>Saved Games</span></a></div></li></ul></details></div>
-    <div class="branch"><a href="${root}articles/money.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 1 1-12 0 6 6 0 1 1 12 0Zm-9 8a7 7 0 1 0 11-9M10 5v6"/></svg><span>Money</span></a><details class="category"><summary aria-label="Articles in Money"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
-      <li><div class="nav-page"><a href="${root}articles/income.html"><span>Sales and Income</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/collection.html"><span>Collecting Money</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/capacity.html"><span>Till Capacity</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/offline.html"><span>Offline Earnings</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/vault.html"><span>Town Hall and Vault</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/vault-levels.html"><span>Vault Levels</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/number-names.html"><span>Large Numbers</span></a></div></li></ul></details></div>
-    <div class="branch"><a href="${root}articles/businesses.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11v9h16v-9M2 11l2-7h16l2 7q-3 4-5 0-2 4-5 0-3 4-5 0-2 4-5 0Zm7 9v-5h6v5"/></svg><span>Businesses</span></a><details class="category"><summary aria-label="Articles in Businesses"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
-      <li><div class="nav-page"><a href="${root}articles/shop.html"><span>Shop</span></a></div></li>
+  $('#browse').innerHTML=`<div class="browse-head"><span>위키 목차</span><button type="button" class="button" aria-label="Close navigation" data-close-nav><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+ <nav aria-label="Topics"><div class="nav-page"><a href="${root}index.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8m-17-2v11h5v-7h4v7h5V9"/></svg><span>홈</span></a></div>
+    <div class="branch"><a href="${root}articles/game.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6h12q2 0 3 4l1 7q0 5-5 0l-2-2H9l-2 2q-5 5-5 0l1-7q1-4 3-4ZM6 11h4M8 9v4m8-1h.2m2-2h.2"/></svg><span>게임 소개</span></a><details class="category"><summary aria-label="Articles in The Game"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+      <li><div class="nav-page"><a href="${root}articles/getting-started.html"><span>게임 방법</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/controls.html"><span>조작</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/icons.html"><span>아이콘과 버튼</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/glade.html"><span>숲터</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/villagers.html"><span>주민</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/saves.html"><span>저장</span></a></div></li></ul></details></div>
+    <div class="branch"><a href="${root}articles/money.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 1 1-12 0 6 6 0 1 1 12 0Zm-9 8a7 7 0 1 0 11-9M10 5v6"/></svg><span>돈</span></a><details class="category"><summary aria-label="Articles in Money"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+      <li><div class="nav-page"><a href="${root}articles/income.html"><span>판매와 수익</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/collection.html"><span>수금</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/capacity.html"><span>계산대 용량</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/offline.html"><span>오프라인 수익</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/vault.html"><span>마을 회관과 금고</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/vault-levels.html"><span>금고 레벨</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/number-names.html"><span>큰 수 표기</span></a></div></li></ul></details></div>
+    <div class="branch"><a href="${root}articles/businesses.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11v9h16v-9M2 11l2-7h16l2 7q-3 4-5 0-2 4-5 0-3 4-5 0-2 4-5 0Zm7 9v-5h6v5"/></svg><span>가게</span></a><details class="category"><summary aria-label="Articles in Businesses"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+      <li><div class="nav-page"><a href="${root}articles/shop.html"><span>상점</span></a></div></li>
       <li>
-    <div class="branch"><a href="${root}articles/business-types.html"><span>Business Types</span></a><details class="category"><summary aria-label="Articles in Business Types"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
-      <li><div class="nav-page"><a href="${root}articles/lemonade-stand.html"><span class="portrait " style="--x:0%;--y:0%" aria-hidden="true"></span><span>Lemonade Stand</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/newspaper-stall.html"><span class="portrait " style="--x:25%;--y:0%" aria-hidden="true"></span><span>Newspaper Stall</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/pizza-shop.html"><span class="portrait " style="--x:50%;--y:0%" aria-hidden="true"></span><span>Pizza Shop</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/coffee-shop.html"><span class="portrait " style="--x:75%;--y:0%" aria-hidden="true"></span><span>Coffee Shop</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/supermarket.html"><span class="portrait " style="--x:100%;--y:0%" aria-hidden="true"></span><span>Supermarket</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/factory.html"><span class="portrait " style="--x:0%;--y:100%" aria-hidden="true"></span><span>Factory</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/corporate-tower.html"><span class="portrait " style="--x:25%;--y:100%" aria-hidden="true"></span><span>Corporate Tower</span></a></div></li></ul></details></div></li>
-      <li><div class="nav-page"><a href="${root}articles/building-costs.html"><span>Building Costs</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/placement.html"><span>Building and Placement</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/moving.html"><span>Moving and Demolition</span></a></div></li>
+    <div class="branch"><a href="${root}articles/business-types.html"><span>가게 종류</span></a><details class="category"><summary aria-label="Articles in Business Types"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+      <li><div class="nav-page"><a href="${root}articles/lemonade-stand.html"><span class="portrait " style="--x:0%;--y:0%" aria-hidden="true"></span><span>레몬에이드 가판대</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/newspaper-stall.html"><span class="portrait " style="--x:25%;--y:0%" aria-hidden="true"></span><span>신문 가판대</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/pizza-shop.html"><span class="portrait " style="--x:50%;--y:0%" aria-hidden="true"></span><span>피자 가게</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/coffee-shop.html"><span class="portrait " style="--x:75%;--y:0%" aria-hidden="true"></span><span>커피숍</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/supermarket.html"><span class="portrait " style="--x:100%;--y:0%" aria-hidden="true"></span><span>슈퍼마켓</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/factory.html"><span class="portrait " style="--x:0%;--y:100%" aria-hidden="true"></span><span>공장</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/corporate-tower.html"><span class="portrait " style="--x:25%;--y:100%" aria-hidden="true"></span><span>기업 타워</span></a></div></li></ul></details></div></li>
+      <li><div class="nav-page"><a href="${root}articles/building-costs.html"><span>건설 비용</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/placement.html"><span>건설과 배치</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/moving.html"><span>이동과 철거</span></a></div></li>
       <li>
-    <div class="branch"><a href="${root}articles/crew.html"><span>Crew</span></a><details class="category"><summary aria-label="Articles in Crew"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
-      <li><div class="nav-page"><a href="${root}articles/roster.html"><span>Employee Roster</span></a></div></li></ul></details></div></li>
-      <li><div class="nav-page"><a href="${root}articles/upgrades.html"><span>Upgrades</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/milestones.html"><span>Level Milestones</span></a></div></li></ul></details></div>
-    <div class="branch"><a href="${root}articles/perks.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3q0 8 8 9-8 1-8 9-1-8-8-9 7-1 8-9Zm8-1v6m-3-3h6"/></svg><span>Perks</span></a><details class="category"><summary aria-label="Articles in Perks"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
-      <li><div class="nav-page"><a href="${root}articles/perk-mechanics.html"><span>Perk Mechanics</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/who-benefits.html"><span>Perks by Business</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/layouts.html"><span>Neighbour Effects</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/stacking.html"><span>Combining Perks</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/next-3.html"><span>Next 3</span></a></div></li>
+    <div class="branch"><a href="${root}articles/crew.html"><span>직원</span></a><details class="category"><summary aria-label="Articles in Crew"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+      <li><div class="nav-page"><a href="${root}articles/roster.html"><span>직원 명부</span></a></div></li></ul></details></div></li>
+      <li><div class="nav-page"><a href="${root}articles/upgrades.html"><span>업그레이드</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/milestones.html"><span>레벨 마일스톤</span></a></div></li></ul></details></div>
+    <div class="branch"><a href="${root}articles/perks.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3q0 8 8 9-8 1-8 9-1-8-8-9 7-1 8-9Zm8-1v6m-3-3h6"/></svg><span>특전</span></a><details class="category"><summary aria-label="Articles in Perks"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+      <li><div class="nav-page"><a href="${root}articles/perk-mechanics.html"><span>특전 작동 방식</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/who-benefits.html"><span>가게별 특전</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/layouts.html"><span>이웃 효과</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/stacking.html"><span>특전 조합</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/next-3.html"><span>다음 3개</span></a></div></li>
       <li>
-    <div class="branch"><a href="${root}articles/drop-rates.html"><span>Drop Rates</span></a><details class="category"><summary aria-label="Articles in Drop Rates"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
-      <li><div class="nav-page"><a href="${root}articles/odds.html"><span>Legendary Drop Rates</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/combinations.html"><span>Multiple Perk Drops</span></a></div></li></ul></details></div></li>
+    <div class="branch"><a href="${root}articles/drop-rates.html"><span>특전 확률</span></a><details class="category"><summary aria-label="Articles in Drop Rates"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+      <li><div class="nav-page"><a href="${root}articles/odds.html"><span>전설 확률</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/combinations.html"><span>특전 중복 획득</span></a></div></li></ul></details></div></li>
       <li>
-    <div class="branch"><a href="${root}articles/individual-perks.html"><span>Individual Perks</span></a><details class="category"><summary aria-label="Articles in Individual Perks"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
-      <li><div class="nav-page"><a href="${root}articles/lucky-lemon.html"><span>Lucky Lemon</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/lemonade-row.html"><span>Lemonade Row</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/lunch-rush.html"><span>Lunch Rush</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/morning-edition.html"><span>Morning Edition</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/local-supply.html"><span>Local Supply</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/industrial-supply.html"><span>Industrial Supply</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/corporate-sponsorship.html"><span>Corporate Sponsorship</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/legendary.html"><span>Legendary</span></a></div></li></ul></details></div></li></ul></details></div>
-    <div class="branch"><a href="${root}articles/rush-hour.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M20 13a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM12 9v4l3 2M3 5l3-3m12 0 3 3M7 20l-2 2m12-2 2 2"/></svg><span>Rush Hour</span></a><details class="category"><summary aria-label="Articles in Rush Hour"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
-      <li><div class="nav-page"><a href="${root}articles/coach.html"><span>Coach Visits</span></a></div></li>
+    <div class="branch"><a href="${root}articles/individual-perks.html"><span>개별 특전</span></a><details class="category"><summary aria-label="Articles in Individual Perks"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+      <li><div class="nav-page"><a href="${root}articles/lucky-lemon.html"><span>행운의 레몬</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/lemonade-row.html"><span>레몬에이드 거리</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/lunch-rush.html"><span>점심 러시</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/morning-edition.html"><span>조간 신문</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/local-supply.html"><span>지역 공급</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/industrial-supply.html"><span>산업 공급</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/corporate-sponsorship.html"><span>기업 후원</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/legendary.html"><span>전설</span></a></div></li></ul></details></div></li></ul></details></div>
+    <div class="branch"><a href="${root}articles/rush-hour.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M20 13a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM12 9v4l3 2M3 5l3-3m12 0 3 3M7 20l-2 2m12-2 2 2"/></svg><span>러시 아워</span></a><details class="category"><summary aria-label="Articles in Rush Hour"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+      <li><div class="nav-page"><a href="${root}articles/coach.html"><span>코치 방문</span></a></div></li>
       <li>
-    <div class="branch"><a href="${root}articles/mini-games.html"><span>Mini-games</span></a><details class="category"><summary aria-label="Articles in Mini-games"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
-      <li><div class="nav-page"><a href="${root}articles/citrus-splash.html"><span class="portrait " style="--x:0%;--y:0%" aria-hidden="true"></span><span>Citrus Splash</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/paper-round.html"><span class="portrait " style="--x:25%;--y:0%" aria-hidden="true"></span><span>Paper Round</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/pizza-parade.html"><span class="portrait " style="--x:50%;--y:0%" aria-hidden="true"></span><span>Pizza Parade</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/perfect-pour.html"><span class="portrait " style="--x:75%;--y:0%" aria-hidden="true"></span><span>Perfect Pour</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/market-pairs.html"><span class="portrait " style="--x:100%;--y:0%" aria-hidden="true"></span><span>Market Pairs</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/crate-crane.html"><span class="portrait " style="--x:0%;--y:100%" aria-hidden="true"></span><span>Crate Crane</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/express-lift.html"><span class="portrait " style="--x:25%;--y:100%" aria-hidden="true"></span><span>Express Lift</span></a></div></li></ul></details></div></li>
-      <li><div class="nav-page"><a href="${root}articles/streaks.html"><span>Scoring and Streaks</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/boosts.html"><span>Rush Hour Rewards</span></a></div></li></ul></details></div></nav>
+    <div class="branch"><a href="${root}articles/mini-games.html"><span>미니게임</span></a><details class="category"><summary aria-label="Articles in Mini-games"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+      <li><div class="nav-page"><a href="${root}articles/citrus-splash.html"><span class="portrait " style="--x:0%;--y:0%" aria-hidden="true"></span><span>시트러스 스플래시</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/paper-round.html"><span class="portrait " style="--x:25%;--y:0%" aria-hidden="true"></span><span>신문 배달</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/pizza-parade.html"><span class="portrait " style="--x:50%;--y:0%" aria-hidden="true"></span><span>피자 퍼레이드</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/perfect-pour.html"><span class="portrait " style="--x:75%;--y:0%" aria-hidden="true"></span><span>완벽한 따르기</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/market-pairs.html"><span class="portrait " style="--x:100%;--y:0%" aria-hidden="true"></span><span>마켓 짝 맞추기</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/crate-crane.html"><span class="portrait " style="--x:0%;--y:100%" aria-hidden="true"></span><span>상자 크레인</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/express-lift.html"><span class="portrait " style="--x:25%;--y:100%" aria-hidden="true"></span><span>급행 엘리베이터</span></a></div></li></ul></details></div></li>
+      <li><div class="nav-page"><a href="${root}articles/streaks.html"><span>점수와 연속</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/boosts.html"><span>러시 아워 보상</span></a></div></li></ul></details></div></nav>
  <nav aria-label="Reference and development" class="nav-reference">
-    <div class="branch"><a href="${root}articles/reference.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h.1M4 12h.1M4 18h.1M8 6h12M8 12h12M8 18h12"/></svg><span>Reference</span></a><details class="category"><summary aria-label="Articles in Reference"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
-      <li><div class="nav-page"><a href="${root}articles/glossary.html"><span>Glossary</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/all-pages.html"><span>All Pages</span></a></div></li></ul></details></div>
-    <div class="branch"><a href="${root}articles/developer-console.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg><span>Developer Console</span></a><details class="category"><summary aria-label="Articles in Developer Console"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
-      <li><div class="nav-page"><a href="${root}articles/commands.html"><span>Commands</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/village-management.html"><span>Village Management</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/records.html"><span>Records</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/replays.html"><span>Replays</span></a></div></li>
-      <li><div class="nav-page"><a href="${root}articles/leaderboard.html"><span>Leaderboard</span></a></div></li></ul></details></div></nav>`;
+    <div class="branch"><a href="${root}articles/reference.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h.1M4 12h.1M4 18h.1M8 6h12M8 12h12M8 18h12"/></svg><span>참고 자료</span></a><details class="category"><summary aria-label="Articles in Reference"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+      <li><div class="nav-page"><a href="${root}articles/glossary.html"><span>용어집</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/all-pages.html"><span>전체 문서</span></a></div></li></ul></details></div>
+    <div class="branch"><a href="${root}articles/developer-console.html"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg><span>개발자 콘솔</span></a><details class="category"><summary aria-label="Articles in Developer Console"><svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><ul>
+      <li><div class="nav-page"><a href="${root}articles/commands.html"><span>명령어</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/village-management.html"><span>마을 관리</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/records.html"><span>기록</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/replays.html"><span>리플레이</span></a></div></li>
+      <li><div class="nav-page"><a href="${root}articles/leaderboard.html"><span>리더보드</span></a></div></li></ul></details></div></nav>`;
   $('#viewer').innerHTML=`<div class="view-tools"><span id="image-number"></span><a class="button original" target="_blank" rel="noopener" title="Open the full image" aria-label="Open the full image" href="#top"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></a><button class="button exit" aria-label="Close screenshot" autofocus><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
      <div class="view-body"><button class="button prev" aria-label="Previous screenshot"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><div class="view-img"><img alt=""></div><button class="button next" aria-label="Next screenshot"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
      <p id="image-caption"></p>`;
