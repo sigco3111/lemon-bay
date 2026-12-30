@@ -6,7 +6,7 @@ import { ids } from '../mechanics/economy.js';
 export const faces = ['press', 'mine', 'drill', 'works'];
 // Link the roster, the shop panel and the figure on the plot by the
 // permanent establishment id. Moving a shop never reassigns its worker.
-export const names = `Pip Flint Viola Poppy Ash Rowan Clover Basil Rue Oak Ivy Theo Robin Alder Hazel Leo
+export const names = `핍 플린트 비올라 포피 애시 로완 클로버 바질 루 오크 아이비 테오 로빈 앨더 헤이즐 레오
 노라 핀 진저 펠릭스 니코 리나 펄 엘리오 마일로 로즈 세이지 아이리스 줄스 메이플 코코 휴고
 미나 앨피 클레오 노바 카이 틸리 올리 메이블 아마라 오토 미라 서니 댁스 하나 알로 에스메
 타지 에이다 레미 수키 라비 데이지 주리 오스카 루나 라피 이네스 루이 에덴 아샤 제인 비
