@@ -1,65 +1,186 @@
-# Lemon Bay
+# 레몬 베이 (Lemon Bay) — 한국어판
 
-Was bored over Christmas and built a tiny game to practice decision making, working with swarms of agents and generally doing something multidisciplinary.
+> 브라우저에서 바로 돌아가는 작은 마을 경영 게임입니다. 가판대 하나로 시작해 피자 가게, 커피숍, 슈퍼마켓, 공장, 기업 타워까지 마을을 키우고, 가게 배치로 특전을 조합해 판매 수익을 불리는 게 목표입니다.
+>
+> 원작: [Govind-S-B/lemon-bay](https://github.com/Govind-S-B/lemon-bay) (MIT 라이선스 표기가 없는 저장소입니다. 아래 [원작과 라이선스](#원작과-라이선스) 참고)
 
-[Play the game](https://govind-s-b.github.io/lemon-bay/) · [Wiki](https://govind-s-b.github.io/lemon-bay/wiki/)
+**바로 플레이:** https://sigco3111.github.io/lemon-bay/
 
-Also Lemon Bay is kind of an outdated name. You start off selling lemonade and the first scenery I built was a bay. Now that’s gone but I’m still keeping the name for old times’ sake.
+![마을 화면](docs/screenshots/village.png)
 
-So yeah, this was essentially me practicing a lot of decision making. How do I get a bunch of agents to think divergently and then how do I consolidate all of that and see if I can actually make something good?
+## 목차
 
-The game draws a lot of inspiration from a bunch of really addictive games I’ve played in the past. The exercise for me on the product side was, with fewer elements can I make the game fun?
+- [무엇을 하는 게임인가](#무엇을-하는-게임인가)
+- [플레이 방법](#플레이-방법)
+- [구현된 시스템 상세](#구현된-시스템-상세)
+- [기술 상세](#기술-상세)
+- [한국어판에서 한 일](#한국어판에서-한-일)
+- [원작과 라이선스](#원작과-라이선스)
+- [개발과 빌드](#개발과-빌드)
 
-I like things where emergence shows up. A few rules give you a lot of possibilities, a lot of interesting behaviours, interesting opportunities and interesting restrictions as well.
+## 무엇을 하는 게임인가
 
-The game here is very simple. You want to make the most money. And making the most money isn’t just building the biggest, most obvious thing. It depends on what perks you get and where you physically put things in the village.
+- **한 줄 목표**: 돈을 가장 많이 버는 마을 만들기. 다만 "가장 큰 것을 짓기"만으로는 안 되고, 어떤 특전을 얻었는지와 **어디에 놓았는지**가 수익을 크게 바꿉니다.
+- **핵심 재미**: 규칙은 적은데 조합이 많습니다. 가게 7종, 특전 9종, 5칸 이웃 효과, 러시 아워 미니게임이 서로 맞물립니다.
+- **한 판의 흐름**: 가판대 무료 건설 → 판매 → 수금 → 상점에서 다음 가게 해금 → 레벨 업그레이드 → 특전 조합 → 금고 확장 → 기업 타워까지.
 
-So a lot of what I was trying to figure out was, okay, with the mechanics I already have, how much more interesting can I make the game? And even if I’m adding a mechanic later down the line, can I get it to play into a bunch of the other ones and have all of that compound? I was also trying to figure out how to do this while keeping myself from adding a bunch of stuff to the game.
+## 플레이 방법
 
-I feel like game design and level design are really good exercises for building that product muscle.
+### 조작
 
-The other thing I wanted to figure out was how to guide an agent into discovering good ideas, specifically around engineering optimizations. How do I get it unstuck from an idea basin? And I was curious how much of my own world knowledge actually helps here.
+| 동작 | 방법 |
+| --- | --- |
+| 마을 이동 | 드래그 |
+| 확대·축소 | 마우스 휠, 또는 하단 `+` `-` 버튼 |
+| 지도 보기 전환 | `1` 키, 또는 하단 지도 버튼 (마을 중앙으로 돌아오기: `H`) |
+| 가게 열기 | 가게를 클릭 |
+| 수금 | 계산대 위에 뜬 동전을 클릭 |
+| 건설·이동 | 상점에서 가게 선택 후 부지를 클릭, 확정 버튼 |
+| 위키 열기 | 하단 책 아이콘 (새 탭) |
 
-The tl;dr is I was able to contribute quite a bit. I knew code golfing was a thing, I knew about js13kGames and these crazy hyper-optimized games people build for game jams. And with a lot of the games I’ve played in the past I kind of know what optimizations they’ve been doing. I was able to use a lot of that to guide the swarm.
+### 화면 읽는 법
 
-I made it write [WebAssembly by hand](src/scenery/kernels/grain.wat) at one point. I also got it to try building the game in this new language called Blood. Forcing it to do some of these things got it to find new patterns.
+- **왼쪽 위 이름표**: 마을 이름과 현재 초당 수익.
+- **오른쪽 위 금고**: 모은 돈과 금고 레벨. 금고가 가득 차면 더 이상 입금되지 않습니다.
+- **오른쪽 아래 상점**: 가게 건설, 직원 고용, 금고 업그레이드.
+- **가게 위 시계**: 러시 아워가 열리면 시계가 나타납니다. 눌러서 미니게임을 시작합니다.
+- **계산대가 가득 차면 판매가 멈춥니다.** 동전을 눌러 수금하면 다시 돌아갑니다.
 
-I also got to play around with how many agents it makes sense to run in parallel, what the cost of that is, what the economics of it are. Is it actually worth it?
+### 건물 7종
 
-One other thing I was curious about was how much of what I’m saying the model actually gets, how much I’d have to overcorrect and how frustrating that would be for me.
+| 건물 | 크기 | 첫 가격 | 판매액 | 판매 주기 | 해금 감각 |
+| --- | --- | --- | --- | --- | --- |
+| 레몬에이드 가판대 | 3×3 | 무료(첫 채) / $5 | $1 | 3초 | 시작 건물 |
+| 신문 가판대 | 3×3 | $45 | $9 | 5초 | 첫 업그레이드 |
+| 피자 가게 | 4×4 | $260 | $64 | 8초 | 중반 주력 |
+| 커피숍 | 4×4 | $1,500 | $480 | 12초 | 중반 주력 |
+| 슈퍼마켓 | 4×4 | $9,000 | $3,600 | 18초 | 조합용 |
+| 공장 | 5×5 | $56,000 | $28,000 | 26초 | 특전 조합용 |
+| 기업 타워 | 5×5 | $365,000 | $220,000 | 40초 | 최종 건물 |
 
-I’ve been using Astra 6.3, jumping between medium and persistence, and I have to say it gets a lot of what I’m saying. The defaults are kind of horrible to work with though. It always has a default that’s good enough and it takes a bunch of work to get it out of that idea basin.
+마을 회관(금고)은 4×4로 처음부터 자리를 잡고 있고, 레벨을 올려 금고 용량과 상점 레벨 한도를 넓힙니다.
 
-Almost everything is polished. It’s just not polished in the way you want it to be. So you get some slop that actually looks pretty good and then you have to put in a lot of effort to make it distinct.
+### 특전 9종
 
-I was able to guide the visual design quite a bit. There are still a lot of pieces where I kind of gave up. More like, yeah you know what, the default’s okay, it’s good enough, let’s go with it. The number of decisions I had to take was a lot and decision fatigue was setting in.
+| 특전 | 조건 | 효과 |
+| --- | --- | --- |
+| 전설 | 확률 | 판매 100× / 25× / 10× (확률 1% / 9% / 90%) |
+| 러시 아워 | 미니게임 승리 | 10분 동안 판매 10× |
+| 행운의 레몬 | 가판대에 확정 부여 | 근처 새 건물의 전설 확률 +50% |
+| 레몬에이드 거리 | 가판대 3개가 5칸 안에 | 서로 판매 속도 +50% |
+| 점심 러시 | 피자 + 커피 | 서로 +25% 속도, 근처 공장·타워도 +25% |
+| 조간 신문 | 신문 가판대 + 타워 | 둘 다 업그레이드 비용 −15% |
+| 지역 공급 | 공장 + 슈퍼마켓 | 둘 다 판매액 +20% |
+| 산업 공급 | 공장 또는 슈퍼마켓 | 근처 건설·업그레이드 비용 −10% |
+| 기업 후원 | 타워 | 근처 가게 종류가 늘수록 판매액 배수 (종류당 1.31배) |
 
-There are definitely places in the game where you could go, okay, this is the standard mediocre stuff the model would’ve pulled off on someone else’s machine as well.
+특전은 **5칸(타일) 범위**의 이웃 효과로 계산됩니다. 같은 특전은 한 번만 인정되고, 여러 후보가 있으면 가장 강한 효과를 씁니다. 배치 화면에서 어느 가게의 수익이 얼마나 바뀌는지 미리 보여줍니다.
 
-Structuring the code took very little effort on my part. I think the model kind of knows when to abstract, although I did in the end ask it to do a whole pass on the structure. I feel like it’s able to write code for itself pretty well. I have to get involved when *I* need to understand stuff.
+### 러시 아워와 미니게임 7종
 
-There’s a lot of stuff it just keeps building that’s hidden from you. You kind of have to build the right spaces for the agent to grow into and that’s good enough.
+러시 아워는 정해진 시간에 마을을 찾아오는 방문 이벤트입니다. 시계를 눌러 미니게임을 시작하고, 목표 점수를 넘기면 판매 배수 보상을 받습니다.
 
-A lot of the conversations I’ve had with it have been about taste. How it looks, how it feels. Even with the code structure a lot of it was me going, okay, I have this obsession and I want it to be this way.
+- 시트러스 스플래시 — 같은 과일 두 개 이상 한 번에 누르기
+- 신문 배달 — 빨간 깃발에 배달, 파란 깃발은 함정
+- 피자 퍼레이드 — 주문표를 왼쪽부터 순서대로 채우기
+- 완벽한 따르기 — 초록 중심선에 맞춰 멈추기
+- 마켓 짝 맞추기 — 같은 상자끼리 짝 맞추기
+- 상자 크레인 — 맨 위 상자에 떨어뜨리기
+- 급행 엘리베이터 — 층을 순서대로 누르기
 
-Writing the wiki was also an interesting exercise. I wouldn’t say the writing was horrible but it had these little AI-isms and I’m like, okay, this feels AI-ish.
+## 구현된 시스템 상세
 
-What I found most helpful there was actually going over it with the agent and having a conversation about how I felt about what it had written. Just stating your feelings is good enough. Although you kind of have to have the words for it and be open to saying what you think is nice and what you don’t like. Once you do that I feel like the models reciprocate a lot better.
+### 경제
 
-But yeah, again, this is a very fast way to get to decision fatigue. So sometimes I just delegate it to the model and leave it be.
+- **화폐**: JavaScript `BigInt`로 계산합니다. 후반에는 10의 수백 제곱 단위까지 올라가므로 일반 실수형으로는 정확도가 무너집니다.
+- **판매 주기**: 가게마다 고정 주기(3~40초)가 있고, 특전이 주기를 나눠 줄이거나 판매액을 곱합니다. 계산대가 가득 차면 주기가 멈춥니다.
+- **계산대 용량**: 판매액 × 일정 배수. 가득 차기 전에 수금해야 손실이 없습니다.
+- **업그레이드 곡선**: 1~40레벨은 원작의 1.54 가격 곡선을 그대로 쓰고, 40레벨 이후에는 마일스톤(크기에 따라 6·5·4레벨 간격)마다 판매 단위가 한 단계씩 올라갑니다.
+- **금고**: 레벨마다 용량과 상점 레벨 한도가 열립니다. 1~8레벨은 5레벨 단위로 열리고, 9레벨부터는 가격에 따라 개별 해금됩니다.
+- **직원**: 고용하면 계산대를 자동으로 수금합니다. 자리를 비운 사이에도 돈이 쌓입니다(오프라인 수익).
 
-I think 1% of the time gets you to a working product with pretty much all the features you wanted. It’s going to feel sloppy and then you’re going to spend 99% of your time slowly polishing it.
+### 특전 엔진
 
-That’s my takeaway from the exercise.
+- 전설 등급은 구매 횟수에 따라 확률이 반감합니다(최대 4회).
+- 특전 추첨은 마을별 시드로 결정되는 스트림을 씁니다. 상점을 열어보거나 유령 건물을 옮기는 것만으로는 추첨이 진행되지 않고, **실제 결제한 건설에서만** 굴러갑니다.
+- 이웃 효과는 매 프레임 다시 계산되며, 배치 미리보기와 실제 건설이 같은 계산 경로를 씁니다.
+- 특전을 잃는 경우(철거·이동)에는 무엇을 얼마나 잃는지 미리 알려줍니다.
 
-## Development
+### 마을과 연출
 
-Just ask your agent to figure it out.
+- 44×44 타일 건설 구역, 가게별 점유 타일과 충돌 검사.
+- 주민들이 길을 따라 걷고, 가게 앞에서 일하고, 손님이 드나듭니다.
+- 낮·밤 조명, 그림자, 계절감 있는 지형과 나무, 물·연기·꽃가루 같은 경량 이펙트.
+- 3D 모델은 대부분 코드로 생성합니다(외부 모델 파일 의존이 적습니다).
 
-Or if you have Python 3 installed, run this from the repo root
+### 저장과 기록
 
-```sh
-python3 build/serve.py
+- 저장은 브라우저 `localStorage`에 스냅샷 + 액션 저널 형태로 남습니다. 다른 탭에서 마을을 바꾸면 자동으로 감지합니다.
+- 리플레이·통계·리더보드용 기록이 함께 남습니다.
+- 개발자 콘솔(`lemonDebug`)로 상태 확인, 시간 이동, 세이브 관리가 가능합니다.
+
+## 기술 상세
+
+| 항목 | 내용 |
+| --- | --- |
+| 렌더링 | WebGL 2, three.js (저장소에 `vendor/three.module.js`로 포함) |
+| 언어 | 바닐라 JavaScript ES 모듈 (프레임워크 없음), 약 2만 9천 줄 |
+| 화폐 연산 | `BigInt` 기반 큰 수 연산 + 자체 축약 표기 |
+| 폰트 | 본문 Noto Sans KR (400/700/800, 저장소에 포함), 표시용 영문 폰트 유지 |
+| 빌드 | esbuild 기반 `build/pack.mjs` (번들·압축 선택), 정적 파일만으로 동작 |
+| 테스트 | `node:test` 357개 (경제·특전·패널·렌더 회귀) |
+| 배포 | GitHub Pages (저장소 루트를 그대로 서빙) |
+
+구조:
+
+```
+index.html            진입점
+src/runtime/          부팅, 세션, 저장 연결
+src/mechanics/        경제, 특전, 콤보, 진행, 러시 아워
+src/interface/        HUD, 패널, 배치, 미니게임 UI, 서식
+src/buildings/        건물별 3D 생성 코드
+src/characters/       주민 모델·동작·의상
+src/rendering/        카메라, 조명, 그림자, 지형
+src/scenery/          나무·식생·돌 등 배경 요소
+src/storage/          스냅샷·저널·기록
+wiki/                 게임 위키(정적 HTML 71편)
+tests/                node:test 회귀 테스트
 ```
 
-Open [localhost:4175](http://127.0.0.1:4175/).
+## 한국어판에서 한 일
+
+- **화면 문자열 전체 번역**: 타이틀, HUD, 상점, 직원, 금고, 특전 카드, 배치 안내, 토스트, 러시 아워와 미니게임 7종, 스크린리더용 `aria-label`까지.
+- **이름 한국어화**: 건물 7종, 특전 9종, 주민 이름까지 음역했습니다.
+- **한글 폰트 내장**: Noto Sans KR 400/700/800을 저장소에 넣어 기기와 무관하게 같은 화면이 나옵니다. 한글 줄바꿈은 단어 단위로 끊기도록 손봤습니다.
+- **숫자 단위**: 백만 / 십억 / 조까지 한글로 표기하고, 그 이상은 원작의 큰 수 단위 체계를 그대로 씁니다(수학 표기라 번역하지 않았습니다).
+- **테스트 갱신**: 번역된 문자열에 맞춰 원작 테스트의 기대값을 고쳤고, 357개 전부 통과합니다.
+- **위키**: 문서 71편은 아직 원문(영어)입니다. 게임 화면 한글화를 먼저 마무리하고 문서는 순차적으로 옮기고 있습니다.
+
+남은 부분(정직하게 적어 둡니다):
+
+- 위키 문서 본문 번역
+- 아주 큰 수의 단위 이름(Quintillion 이상)
+- 개발자 콘솔 문구(개발용)
+
+## 원작과 라이선스
+
+- 원작: **Govind-S-B / lemon-bay** — https://github.com/Govind-S-B/lemon-bay
+- 원작 저장소에는 라이선스 파일이 없습니다. 이 저장소는 **비공식 한국어판**이며, 원작자의 요청이 있으면 즉시 비공개로 전환합니다.
+- 코드와 에셋의 권리는 원작자에게 있습니다. 원작의 이름, 크레딧, 구조를 그대로 두고 번역과 폰트, 문자열만 손댔습니다.
+- 원문 README는 [README.en.md](README.en.md)로 보존했습니다.
+
+## 개발과 빌드
+
+```sh
+# 로컬 실행 (Python 3)
+python3 build/serve.py       # http://127.0.0.1:4175/
+
+# 테스트
+npm install
+node --test tests/*.test.mjs
+
+# 배포용 번들 (선택)
+node build/pack.mjs . dist   # dist/ 에 번들 결과
+```
+
+이 저장소는 GitHub Pages에서 저장소 루트를 그대로 서빙합니다. 별도 빌드 없이 ES 모듈을 직접 불러오는 구조입니다.
